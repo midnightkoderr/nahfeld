@@ -74,6 +74,7 @@ fun DraftCard(draft: RecordDraft, onChange: (RecordDraft) -> Unit, onMoveUp: (()
                 is RecordDraft.Wifi -> WifiFields(draft, onChange)
                 is RecordDraft.Contact -> ContactFields(draft, onChange)
                 is RecordDraft.App -> AppFields(draft, onChange)
+                is RecordDraft.Kept -> KeptFields(draft)
                 is RecordDraft.Phone -> PhoneFields(draft, onChange)
                 is RecordDraft.Sms -> SmsFields(draft, onChange)
                 is RecordDraft.Email -> EmailFields(draft, onChange)
@@ -91,6 +92,7 @@ private val RecordDraft.title: Int
         is RecordDraft.Wifi -> R.string.record_wifi
         is RecordDraft.Contact -> R.string.record_contact
         is RecordDraft.App -> R.string.record_app
+        is RecordDraft.Kept -> R.string.record_kept
         is RecordDraft.Phone -> R.string.record_phone
         is RecordDraft.Sms -> R.string.record_sms
         is RecordDraft.Email -> R.string.record_email
@@ -219,6 +221,12 @@ private fun ContactFields(draft: RecordDraft.Contact, onChange: (RecordDraft) ->
     Field(R.string.field_phone, draft.phone, { onChange(draft.copy(phone = it)) }, KeyboardType.Phone)
     Field(R.string.field_email, draft.email, { onChange(draft.copy(email = it)) }, KeyboardType.Email)
     Field(R.string.field_organization, draft.organization, { onChange(draft.copy(organization = it)) })
+}
+
+@Composable
+private fun KeptFields(draft: RecordDraft.Kept) {
+    Text(draft.record.typeName)
+    Text(stringResource(R.string.record_kept_hint), color = MaterialTheme.colorScheme.onSurfaceVariant)
 }
 
 @Composable

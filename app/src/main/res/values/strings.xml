@@ -269,4 +269,11 @@
     <string name="action_volume">Set media volume</string>
     <string name="torch_hint">Turns the torch on, or off again.</string>
     <string name="volume_percent">Volume in percent (0 to 100)</string>
+
+    <string name="record_kept">Other record</string>
+    <string name="record_kept_hint">Written exactly as it was on the tag.</string>
+    <string name="edit_records">Edit before writing</string>
+    <string name="replace_title">Replace records?</string>
+    <string name="replace_text">The records now in the Write tab are removed.</string>
+    <string name="replace">Replace</string>
 </resources>

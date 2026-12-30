@@ -3,6 +3,7 @@ package com.nahfeld.write
 import com.nahfeld.automation.AutomationTrigger
 import com.nahfeld.ndef.NdefContent
 import com.nahfeld.ndef.NdefMessageCodec
+import com.nahfeld.ndef.RawRecord
 import com.nahfeld.ndef.WifiSecurity
 import com.nahfeld.ndef.WritableContent
 
@@ -87,14 +88,55 @@ sealed interface RecordDraft {
             }
     }
 
+    /** A record from a tag that can't be edited, only kept, moved or removed. */
+    data class Kept(val record: RawRecord) : RecordDraft {
+        override val content: WritableContent? get() = null
+    }
+
     /** Starts the automation with this [key]. */
     data class Automation(val key: String = "") : RecordDraft {
         override val content get() = key.takeIf(AutomationTrigger::isKey)?.let(AutomationTrigger::content)
     }
 }
 
+/** A record taken from a tag, and the draft that was made from it. */
+data class RecordSource(val draft: RecordDraft, val record: RawRecord)
+
 /** A draft in the list. [id] stays the same while the draft changes. */
-data class DraftEntry(val id: Int, val draft: RecordDraft)
+data class DraftEntry(val id: Int, val draft: RecordDraft, val source: RecordSource? = null) {
+    /** An unchanged record stays byte for byte, so nothing the editor does not show gets lost. */
+    val record: RawRecord?
+        get() = when {
+            draft is RecordDraft.Kept -> draft.record
+            source != null && source.draft == draft -> source.record
+            else -> draft.content?.toRecord()
+        }
+}
+
+/** The draft to edit [record] with. */
+fun draftOf(record: RawRecord): RecordDraft {
+    if (record.tnf == RawRecord.TNF_MIME && record.typeName.equals(AutomationTrigger.MIME_TYPE, ignoreCase = true)) {
+        return AutomationTrigger.keyOf(record.payload)?.let { RecordDraft.Automation(it) } ?: RecordDraft.Kept(record)
+    }
+    return when (val content = NdefContent.decode(record)) {
+        is NdefContent.Uri -> RecordDraft.Link(content.uri)
+        is NdefContent.Text -> RecordDraft.PlainText(content.text, content.language, content.utf16)
+        is NdefContent.Wifi ->
+            if (content.security == WifiSecurity.OTHER) RecordDraft.Kept(record)
+            else RecordDraft.Wifi(content.ssid, content.security, content.password)
+        // The editor has room for one of each.
+        is NdefContent.Contact ->
+            if (content.phones.size > 1 || content.emails.size > 1) RecordDraft.Kept(record)
+            else RecordDraft.Contact(
+                content.name,
+                content.phones.firstOrNull().orEmpty(),
+                content.emails.firstOrNull().orEmpty(),
+                content.organization,
+            )
+        is NdefContent.App -> RecordDraft.App(content.packageName)
+        else -> RecordDraft.Kept(record)
+    }
+}
 
 /** The quick choices for a link. */
 val URI_PREFIXES = listOf("https://", "tel:", "mailto:", "geo:", "upi://pay?")
@@ -133,7 +175,7 @@ private fun isUsableUri(uri: String): Boolean =
         (URI_PREFIXES + "http://").none { uri.equals(it, ignoreCase = true) }
 
 /** The NDEF message with all records, or null if there is none or one of them is incomplete. */
-fun messageOf(drafts: List<RecordDraft>): ByteArray? {
-    val records = drafts.map { it.content?.toRecord() ?: return null }
+fun messageOf(entries: List<DraftEntry>): ByteArray? {
+    val records = entries.map { it.record ?: return null }
     return if (records.isEmpty()) null else NdefMessageCodec.encode(records)
 }

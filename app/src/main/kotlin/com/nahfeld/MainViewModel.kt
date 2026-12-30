@@ -6,13 +6,16 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import com.nahfeld.automation.AutomationDraft
+import com.nahfeld.ndef.RawRecord
 import com.nahfeld.nfc.NfcStatus
 import com.nahfeld.nfc.ScannedTag
 import com.nahfeld.ui.AppTab
 import com.nahfeld.write.DraftEntry
 import com.nahfeld.write.RecordDraft
+import com.nahfeld.write.RecordSource
 import com.nahfeld.write.WriteOperation
 import com.nahfeld.write.WriteSession
+import com.nahfeld.write.draftOf
 
 /** Keeps the last scan and the records being edited when the screen rotates. */
 class MainViewModel : ViewModel() {
@@ -38,6 +41,16 @@ class MainViewModel : ViewModel() {
 
     fun addDraft(draft: RecordDraft) {
         drafts += DraftEntry(++lastDraftId, draft)
+    }
+
+    /** Puts the records of a tag in the Write tab, in place of what is there. */
+    fun editRecords(records: List<RawRecord>) {
+        drafts.clear()
+        records.forEach {
+            val draft = draftOf(it)
+            drafts += DraftEntry(++lastDraftId, draft, RecordSource(draft, it))
+        }
+        tab = AppTab.WRITE
     }
 
     fun startSession(operation: WriteOperation) {

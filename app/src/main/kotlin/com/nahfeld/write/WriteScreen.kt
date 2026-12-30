@@ -76,7 +76,7 @@ fun WriteScreen(model: MainViewModel, modifier: Modifier = Modifier) {
             }
         }
 
-        val message = messageOf(model.drafts.map { it.draft })
+        val message = messageOf(model.drafts)
         if (message != null) {
             Text(stringResource(R.string.write_size, message.size))
         } else if (model.drafts.isNotEmpty()) {

@@ -1,14 +1,44 @@
 package com.nahfeld.write
 
+import com.nahfeld.automation.AutomationTrigger
 import com.nahfeld.ndef.NdefContent
 import com.nahfeld.ndef.NdefMessageCodec
+import com.nahfeld.ndef.RawRecord
 import com.nahfeld.ndef.WifiSecurity
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNotSame
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertSame
 import org.junit.Test
 
 class RecordDraftTest {
+    private fun entries(vararg drafts: RecordDraft) = drafts.mapIndexed { index, draft -> DraftEntry(index, draft) }
+
+    @Test
+    fun unchangedRecordsStayExactlyAsTheyWere() {
+        val vcard = "BEGIN:VCARD\r\nVERSION:2.1\r\nFN:Ada\r\nADR:;;Street\r\nEND:VCARD\r\n"
+        val record = RawRecord(RawRecord.TNF_MIME, "text/x-vcard".toByteArray(), vcard.toByteArray())
+        val draft = draftOf(record)
+        val entry = DraftEntry(1, draft, RecordSource(draft, record))
+        assertSame(record, entry.record)
+        assertNotSame(record, entry.copy(draft = RecordDraft.Contact("Bob")).record)
+    }
+
+    @Test
+    fun recordsBecomeDrafts() {
+        assertEquals(
+            RecordDraft.Link("https://example.com"),
+            draftOf(NdefContent.Uri("https://example.com").toRecord()),
+        )
+        assertEquals(
+            RecordDraft.Automation("0011223344556677"),
+            draftOf(AutomationTrigger.content("0011223344556677").toRecord()),
+        )
+        val contact = NdefContent.Contact("Ada", phones = listOf("1", "2")).toRecord()
+        assertEquals(RecordDraft.Kept(contact), draftOf(contact))
+    }
+
     @Test
     fun linkNeedsSchemeAndRest() {
         assertNull(RecordDraft.Link("").content)
@@ -87,13 +117,13 @@ class RecordDraftTest {
 
     @Test
     fun messageHoldsAllRecordsInOrder() {
-        val message = messageOf(listOf(RecordDraft.Link("https://example.com"), RecordDraft.App("com.example")))!!
+        val message = messageOf(entries(RecordDraft.Link("https://example.com"), RecordDraft.App("com.example")))!!
         assertEquals(listOf("U", "android.com:pkg"), NdefMessageCodec.decode(message).map { it.typeName })
     }
 
     @Test
     fun noMessageWhileIncomplete() {
         assertNull(messageOf(emptyList()))
-        assertNull(messageOf(listOf(RecordDraft.Link("https://example.com"), RecordDraft.App())))
+        assertNull(messageOf(entries(RecordDraft.Link("https://example.com"), RecordDraft.App())))
     }
 }
