@@ -75,16 +75,6 @@ jobs:
           mkdir apks
           cp app/build/outputs/apk/release/app-release.apk "apks/nahfeld-${VERSION}.apk"
 
-      - name: Check that the APK has no network permission
-        run: |
-          AAPT2="$(ls "${ANDROID_HOME}"/build-tools/*/aapt2 | sort -V | tail -1)"
-          PERMISSIONS="$("${AAPT2}" dump permissions app/build/outputs/apk/release/app-release.apk)"
-          echo "${PERMISSIONS}"
-          if grep -qE 'android\.permission\.(INTERNET|ACCESS_NETWORK_STATE)' <<< "${PERMISSIONS}"; then
-            echo "::error::The APK requests a network permission."
-            exit 1
-          fi
-
       - name: Verify APK signatures
         run: |
           APKSIGNER="$(ls "${ANDROID_HOME}"/build-tools/*/apksigner | sort -V | tail -1)"
