@@ -7,6 +7,8 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove" />
 
     <uses-permission android:name="android.permission.NFC" />
+    <!-- For the timer and alarm actions. Granted without asking. -->
+    <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
 
     <!-- Installable without NFC; the app then says so. -->
     <uses-feature android:name="android.hardware.nfc" android:required="false" />
@@ -35,16 +37,24 @@
         <!-- Opened by the system for automation tags, even when the app is closed. -->
         <activity
             android:name=".automation.TagActionActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|uiMode|keyboard|keyboardHidden|density"
             android:excludeFromRecents="true"
             android:exported="true"
             android:taskAffinity=""
-            android:theme="@android:style/Theme.NoDisplay">
+            android:theme="@style/Theme.Nahfeld.Transparent">
             <intent-filter>
                 <action android:name="android.nfc.action.NDEF_DISCOVERED" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="application/vnd.fossnfc.action" />
             </intent-filter>
         </activity>
+
+        <!-- In a task of its own, so that closing it leads back to where the tag was scanned. -->
+        <activity
+            android:name=".automation.ImageActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=".image" />
 
         <!-- One launcher entry per app icon. AppIcon enables exactly one of them. -->
         <activity-alias
