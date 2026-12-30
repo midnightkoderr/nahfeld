@@ -27,7 +27,7 @@ This is an early version that has been tested on few phones and tags. Please [re
 
 ## Building
 
-GitHub Actions builds every APK. Each push to `develop` that changes the app runs the tests and uploads a test APK to the workflow run.
+GitHub Actions builds every APK. Each push to a pull request that changes the app runs the tests and uploads a test APK to the workflow run.
 
 ## License
 
