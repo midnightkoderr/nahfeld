@@ -130,6 +130,6 @@ object BackupCodec {
 
     private fun JSONArray.objects() = List(length(), ::getJSONObject)
 
-    private fun <T> JSONObject.optional(name: String, get: JSONObject.(String) -> T): T? =
-        if (isNull(name)) null else get(name)
+    private fun <T> JSONObject.optional(name: String, read: JSONObject.(String) -> T): T? =
+        if (isNull(name)) null else read(name)
 }
