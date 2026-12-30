@@ -5,13 +5,13 @@ plugins {
 }
 
 android {
-    namespace = "app.nahfeld"
+    namespace = "com.nahfeld"
     compileSdk {
         version = release(37) { minorApiLevel = 2 }
     }
 
     defaultConfig {
-        applicationId = "app.nahfeld"
+        applicationId = "com.nahfeld"
         minSdk = 30 // Android 11
         targetSdk = 37
         // major * 10000 + minor * 100 + patch

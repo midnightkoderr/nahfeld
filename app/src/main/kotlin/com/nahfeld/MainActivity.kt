@@ -1,4 +1,4 @@
-package app.nahfeld
+package com.nahfeld
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
