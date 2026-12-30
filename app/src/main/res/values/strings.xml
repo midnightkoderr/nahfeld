@@ -13,4 +13,71 @@
     <string name="nfc_open_settings">Open NFC settings</string>
     <string name="nfc_ready">Hold a tag near the phone.</string>
     <string name="classic_unsupported">This phone\'s NFC chip cannot read MIFARE Classic memory.</string>
+
+    <string name="tab_scan">Scan</string>
+    <string name="tab_settings">Settings</string>
+    <string name="copy">Copy</string>
+    <string name="copied">Copied</string>
+
+    <string name="dynamic_color">Dynamic color</string>
+    <string name="dynamic_color_hint">Use the colors of your wallpaper.</string>
+    <string name="platform_sounds">System NFC sounds</string>
+    <string name="platform_sounds_hint">Play Android\'s sound when a tag is found.</string>
+
+    <string name="nfc_reading">Reading. Keep the tag still.</string>
+    <string name="nfc_ready_for_next">Ready for the next tag.</string>
+
+    <string name="read_write">Read and write</string>
+    <string name="read_only">Read-only</string>
+    <string name="write_status_unknown">Write status unknown</string>
+    <string name="memory_used">%1$d of %2$d bytes used</string>
+    <string name="uid_hex">UID</string>
+    <string name="uid_big_endian">UID, decimal (big-endian)</string>
+    <string name="uid_little_endian">UID, decimal (little-endian)</string>
+    <string name="max_transceive">Max transceive length</string>
+    <string name="byte_count">%1$d bytes</string>
+    <string name="technologies">Technologies</string>
+
+    <string name="records">Records</string>
+    <string name="records_none">This tag has no records.</string>
+    <string name="records_unformatted">This tag is blank and not formatted for NDEF yet.</string>
+    <string name="records_unsupported">This tag has no NDEF data that Android can read.</string>
+    <string name="records_damaged">The NDEF data on this tag is damaged.</string>
+
+    <string name="memory">Memory</string>
+    <string name="memory_unsupported">Raw memory can only be shown for NTAG, MIFARE Ultralight and MIFARE Classic tags.</string>
+    <string name="memory_unreadable">The memory could not be read. It may be protected, or the tag was moved away too early.</string>
+    <string name="pages_readable">%1$d of %2$d pages readable</string>
+    <string name="blocks_readable">%1$d of %2$d blocks readable</string>
+
+    <string name="record_empty">Empty record</string>
+    <string name="record_empty_hint">This record holds no data.</string>
+    <string name="record_uri">Link</string>
+    <string name="record_text">Text</string>
+    <string name="record_wifi">Wi-Fi network</string>
+    <string name="record_contact">Contact</string>
+    <string name="record_app">App</string>
+    <string name="record_smart_poster">Smart poster</string>
+    <string name="record_mime">MIME data</string>
+    <string name="record_external">External type</string>
+    <string name="record_other">Other record</string>
+
+    <string name="field_address">Address</string>
+    <string name="field_text">Text (%1$s, %2$s)</string>
+    <string name="field_ssid">Network name</string>
+    <string name="field_security">Security</string>
+    <string name="field_password">Password</string>
+    <string name="field_name">Name</string>
+    <string name="field_phone">Phone</string>
+    <string name="field_email">Email</string>
+    <string name="field_organization">Organization</string>
+    <string name="field_package">Package name</string>
+    <string name="field_action">Suggested action</string>
+    <string name="field_type">Type</string>
+    <string name="field_data">Data (%1$d bytes)</string>
+    <string name="poster_do">Open</string>
+    <string name="poster_save">Save for later</string>
+    <string name="poster_edit">Edit</string>
+    <string name="wifi_open">Open</string>
+    <string name="wifi_other">Other</string>
 </resources>

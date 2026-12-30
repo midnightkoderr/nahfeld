@@ -1,0 +1,60 @@
+package com.nahfeld.ui
+
+import androidx.activity.compose.BackHandler
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import com.nahfeld.MainViewModel
+import com.nahfeld.R
+import com.nahfeld.scan.ScanScreen
+import com.nahfeld.settings.AppSettings
+import com.nahfeld.settings.SettingsScreen
+
+/** The entries of the bottom bar, in order. */
+enum class AppTab(@StringRes val label: Int, @DrawableRes val icon: Int) {
+    SCAN(R.string.tab_scan, R.drawable.ic_scan),
+    SETTINGS(R.string.tab_settings, R.drawable.ic_settings),
+}
+
+@Composable
+fun NahfeldApp(model: MainViewModel, settings: AppSettings, onPlatformSoundsChange: (Boolean) -> Unit) {
+    val savedTabs = rememberSaveableStateHolder()
+    BackHandler(model.tab != AppTab.SCAN) { model.tab = AppTab.SCAN }
+    Scaffold(
+        bottomBar = {
+            NavigationBar(containerColor = MaterialTheme.colorScheme.surface) {
+                AppTab.entries.forEach { tab ->
+                    NavigationBarItem(
+                        selected = tab == model.tab,
+                        onClick = { model.tab = tab },
+                        icon = { Icon(painterResource(tab.icon), contentDescription = null) },
+                        label = { Text(stringResource(tab.label)) },
+                    )
+                }
+            }
+        },
+        contentWindowInsets = WindowInsets.safeDrawing,
+    ) { padding ->
+        val modifier = Modifier.padding(padding).consumeWindowInsets(padding)
+        savedTabs.SaveableStateProvider(model.tab) {
+            when (model.tab) {
+                AppTab.SCAN -> ScanScreen(model.nfcStatus, model.reading, model.tag, modifier)
+                AppTab.SETTINGS -> SettingsScreen(settings, onPlatformSoundsChange, modifier)
+            }
+        }
+    }
+}
