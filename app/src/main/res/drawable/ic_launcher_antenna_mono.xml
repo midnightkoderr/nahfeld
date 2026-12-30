@@ -1,0 +1,22 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M29 60 L29.00 38.00 Q29 29 38.00 29.00 L70.00 29.00 Q79 29 79.00 38.00 L79.00 70.00 Q79 79 70.00 79.00 L43.00 79.00 Q34 79 34.00 70.00 L34.00 43.00 Q34 34 43.00 34.00 L65.00 34.00 Q74 34 74.00 43.00 L74.00 65.00 Q74 74 65.00 74.00 L48.00 74.00 Q39 74 39.00 65.00 L39.00 48.00 Q39 39 48.00 39.00 L60.00 39.00 Q69 39 69.00 48.00 L69.00 60.00 Q69 69 60.00 69.00 L53.00 69.00 Q44 69 44.00 61.50 L44 54"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M39 54 H45.5"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M51.55 46 H56.45 V62 H51.55 Z M46 52.05 H50.45 V55.95 H46 Z M57.55 52.05 H62 V55.95 H57.55 Z M50 46 H50.45 V50.95 H46 V50 A4 4 0 0 1 50 46 Z M57.55 46 H58 A4 4 0 0 1 62 50 V50.95 H57.55 Z M46 57.05 H50.45 V62 H50 A4 4 0 0 1 46 58 Z M57.55 57.05 H62 V58 A4 4 0 0 1 58 62 H57.55 Z"
+        android:fillColor="#FFFFFF" />
+</vector>

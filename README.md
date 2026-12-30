@@ -1,5 +1,36 @@
 # Nahfeld
 
-**Offline, privacy-first NFC Reader, Writer, Cloner & Tag Automator for Android.**
+**Offline, privacy-first NFC reader, writer, cloner and tag automator for Android.**
 
-*Nahfeld* (German for *"Near-Field"*) is a pure FOSS hardware utility built with Kotlin, Jetpack Compose, and Material 3, it declares **zero network permissions**, meaning every scanned tag dump, Wi-Fi credential, and automation profile never leaves your device.
+*Nahfeld* is German for "near field". The app has no internet permission, no ads and no tracking. Your data only leaves it through the backup folder you choose and the tags you write.
+
+## Features
+
+- **Read:** chip type, UID, memory use and records of a tag, plus a hex view of the raw memory of NTAG, MIFARE Ultralight and MIFARE Classic tags.
+- **Write:** links, text, Wi-Fi networks, contacts and app launchers, one tag or many in a row. Erase, format or permanently lock a tag.
+- **Vault:** save tags, search them and clone their records to another tag.
+- **Automate:** tap a tag to open apps, show an image such as a QR code at full brightness, start a timer, set an alarm or open a settings page.
+- **Back up:** to a folder you choose, automatically if you like, and encrypted if you set a passphrase.
+
+## Good to know
+
+- Cloning copies the records of a tag, not its UID, which is set in the factory.
+- Automation tags only work while the screen is on and unlocked and Nahfeld is not open. They hold a key, not the actions, so they need the phone they were made on, or one that has restored its backup.
+- MIFARE Classic tags can only be read on phones whose NFC chip supports them.
+- Without a passphrase, backups can contain readable Wi-Fi passwords.
+
+## Install
+
+Download the APK from the [latest release](https://github.com/midnightkoderr/nahfeld/releases/latest). You need Android 11 or newer and a phone with NFC.
+
+This is an early version that has been tested on few phones and tags. Please [report problems](https://github.com/midnightkoderr/nahfeld/issues).
+
+## Building
+
+GitHub Actions builds every APK. Each push to a pull request that changes the app runs the tests and uploads a test APK to the workflow run.
+
+## License
+
+[GPLv3](LICENSE)
+
+*Disclaimer: AI-assisted tools were used during the development and documentation of this project.*
