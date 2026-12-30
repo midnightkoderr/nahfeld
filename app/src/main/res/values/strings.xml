@@ -7,4 +7,10 @@
     <string name="icon_field_lines">Field lines</string>
     <string name="icon_antenna">Antenna</string>
     <string name="icon_two_fields">Two fields</string>
+
+    <string name="nfc_absent">This device has no NFC.</string>
+    <string name="nfc_disabled">NFC is turned off.</string>
+    <string name="nfc_open_settings">Open NFC settings</string>
+    <string name="nfc_ready">Hold a tag near the phone.</string>
+    <string name="classic_unsupported">This phone\'s NFC chip cannot read MIFARE Classic memory.</string>
 </resources>

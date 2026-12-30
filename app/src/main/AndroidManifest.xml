@@ -6,6 +6,11 @@
     <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove" />
 
+    <uses-permission android:name="android.permission.NFC" />
+
+    <!-- Installable without NFC; the app then says so. -->
+    <uses-feature android:name="android.hardware.nfc" android:required="false" />
+
     <application
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher_field_lines"
@@ -17,6 +22,20 @@
             android:name=".MainActivity"
             android:exported="true"
             android:launchMode="singleTop" />
+
+        <!-- Opened by the system for automation tags, even when the app is closed. -->
+        <activity
+            android:name=".automation.TagActionActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.NoDisplay">
+            <intent-filter>
+                <action android:name="android.nfc.action.NDEF_DISCOVERED" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="application/vnd.fossnfc.action" />
+            </intent-filter>
+        </activity>
 
         <!-- One launcher entry per app icon. AppIcon enables exactly one of them. -->
         <activity-alias
