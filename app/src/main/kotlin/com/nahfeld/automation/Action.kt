@@ -35,7 +35,29 @@ sealed interface Action {
         override val valid get() = true
     }
 
+    data class OpenLink(val url: String = "") : Action {
+        override val valid get() = isOpenableLink(url)
+    }
+
+    data object ToggleTorch : Action {
+        override val valid get() = true
+    }
+
+    /** @property percent of the highest media volume */
+    data class SetVolume(val percent: Int = 50) : Action {
+        override val valid get() = percent in 0..100
+    }
+
+    /** Done by the app itself, without opening anything. */
+    val direct: Boolean get() = this is ToggleTorch || this is SetVolume
+
     companion object {
+        /** Links come from backup files too, so none that reaches into files or starts other components. */
+        fun isOpenableLink(url: String): Boolean {
+            if (!url.matches(Regex("[A-Za-z][A-Za-z0-9+.-]*:\\S+")) || url.endsWith("://")) return false
+            return url.substringBefore(':').lowercase() !in listOf("file", "content", "intent", "android-app", "javascript")
+        }
+
         /** The limit of Android's timer intent. */
         const val MAX_TIMER_SECONDS = 24 * 60 * 60
 
@@ -74,6 +96,9 @@ object ActionCodec {
         is Action.StartTimer -> typed("timer").put("seconds", action.seconds)
         is Action.SetAlarm -> typed("alarm").put("hour", action.hour).put("minute", action.minute)
         is Action.OpenSettings -> typed("settings").put("page", action.page.id)
+        is Action.OpenLink -> typed("link").put("url", action.url)
+        Action.ToggleTorch -> typed("torch")
+        is Action.SetVolume -> typed("volume").put("percent", action.percent)
     }
 
     private fun typed(type: String) = JSONObject().put("type", type)
@@ -88,6 +113,9 @@ object ActionCodec {
             val id = json.getString("page")
             Action.OpenSettings(requireNotNull(SettingsPage.entries.find { it.id == id }) { "Unknown page $id" })
         }
+        "link" -> Action.OpenLink(json.getString("url"))
+        "torch" -> Action.ToggleTorch
+        "volume" -> Action.SetVolume(json.getInt("percent"))
         else -> throw IllegalArgumentException("Unknown action $type")
     }
 }

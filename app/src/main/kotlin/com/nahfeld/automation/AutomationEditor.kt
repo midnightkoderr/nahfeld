@@ -66,6 +66,9 @@ private enum class ActionKind(@StringRes val label: Int, val create: () -> Actio
     TIMER(R.string.action_timer, { Action.StartTimer() }),
     ALARM(R.string.action_alarm, { Action.SetAlarm() }),
     SETTINGS(R.string.action_settings, { Action.OpenSettings() }),
+    LINK(R.string.action_link, { Action.OpenLink() }),
+    TORCH(R.string.action_torch, { Action.ToggleTorch }),
+    VOLUME(R.string.action_volume, { Action.SetVolume() }),
 }
 
 private val Action.title: Int
@@ -76,6 +79,9 @@ private val Action.title: Int
         is Action.StartTimer -> R.string.action_timer
         is Action.SetAlarm -> R.string.action_alarm
         is Action.OpenSettings -> R.string.action_settings
+        is Action.OpenLink -> R.string.action_link
+        Action.ToggleTorch -> R.string.action_torch
+        is Action.SetVolume -> R.string.action_volume
     }
 
 private val SettingsPage.title: Int
@@ -208,6 +214,23 @@ private fun ActionCard(
                     }
                 }
                 is Action.OpenSettings -> PageChips(action.page) { onChange(Action.OpenSettings(it)) }
+                is Action.OpenLink -> OutlinedTextField(
+                    action.url,
+                    { onChange(Action.OpenLink(it.trim())) },
+                    Modifier.fillMaxWidth(),
+                    label = { Text(stringResource(R.string.field_address)) },
+                    supportingText = { Text(stringResource(R.string.link_hint)) },
+                    isError = action.url.isNotEmpty() && !action.valid,
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
+                )
+                Action.ToggleTorch -> Text(
+                    stringResource(R.string.torch_hint),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                is Action.SetVolume -> NumberField(R.string.volume_percent, action.percent, 100, Modifier.fillMaxWidth()) {
+                    onChange(Action.SetVolume(it))
+                }
             }
         }
     }

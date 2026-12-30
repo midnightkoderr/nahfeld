@@ -194,7 +194,7 @@
     </plurals>
     <string name="action_add">Add an action</string>
     <string name="actions_full">An automation can have up to %1$d actions.</string>
-    <string name="actions_hint">Actions run from top to bottom. The last one that opens something stays in front.</string>
+    <string name="actions_hint">Torch and volume run first. The others then run from top to bottom, and the last one that opens something stays in front.</string>
     <string name="action_app">Open app</string>
     <string name="action_pair">Open two apps</string>
     <string name="action_image">Show image</string>
@@ -263,4 +263,10 @@
     <string name="field_latitude">Latitude</string>
     <string name="field_longitude">Longitude</string>
     <string name="location_hint">Decimal degrees, such as 48.8584 and 2.2945</string>
+
+    <string name="action_link">Open link</string>
+    <string name="action_torch">Toggle torch</string>
+    <string name="action_volume">Set media volume</string>
+    <string name="torch_hint">Turns the torch on, or off again.</string>
+    <string name="volume_percent">Volume in percent (0 to 100)</string>
 </resources>
