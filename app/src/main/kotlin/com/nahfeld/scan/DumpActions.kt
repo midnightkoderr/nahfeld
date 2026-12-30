@@ -39,6 +39,7 @@ import com.nahfeld.nfc.ScannedTag
 import com.nahfeld.nfc.toHex
 import com.nahfeld.ui.AppDialog
 import com.nahfeld.vault.Vault
+import com.nahfeld.vault.toScannedTag
 import java.io.IOException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
