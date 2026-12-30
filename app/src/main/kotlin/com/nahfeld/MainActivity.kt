@@ -5,6 +5,8 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.graphics.Color
+import android.media.AudioManager
+import android.media.ToneGenerator
 import android.nfc.NfcAdapter
 import android.nfc.Tag
 import android.os.Bundle
@@ -17,15 +19,28 @@ import androidx.activity.viewModels
 import androidx.core.content.ContextCompat
 import com.nahfeld.nfc.NfcController
 import com.nahfeld.nfc.TagReader
+import com.nahfeld.nfc.TagWriter
+import com.nahfeld.nfc.WriteResult
+import com.nahfeld.nfc.toHex
 import com.nahfeld.settings.AppSettings
 import com.nahfeld.ui.AppTab
 import com.nahfeld.ui.NahfeldApp
 import com.nahfeld.ui.NahfeldTheme
+import com.nahfeld.write.WriteOperation
+import com.nahfeld.write.WriteSession
 
 class MainActivity : ComponentActivity() {
     private val model: MainViewModel by viewModels()
     private val nfc by lazy { NfcController(this) }
     private val settings by lazy { AppSettings(this) }
+
+    /** Created on first use. Null if the audio system refuses. */
+    private val tones by lazy {
+        runCatching { ToneGenerator(AudioManager.STREAM_NOTIFICATION, 80) }.getOrNull()
+    }
+
+    /** A session that got its one tag, until the main thread knows. Only used by the reader thread. */
+    private var spentSession: WriteSession? = null
 
     /** NFC can be switched in the quick settings, which does not pause the activity. */
     private val nfcStateReceiver = object : BroadcastReceiver() {
@@ -63,6 +78,11 @@ class MainActivity : ComponentActivity() {
         super.onPause()
     }
 
+    override fun onDestroy() {
+        tones?.release()
+        super.onDestroy()
+    }
+
     private fun startReader() {
         model.nfcStatus = nfc.status
         nfc.enable(this, settings.platformSounds, ::onTag)
@@ -70,6 +90,11 @@ class MainActivity : ComponentActivity() {
 
     /** Runs on a background thread. */
     private fun onTag(tag: Tag) {
+        val session = model.session
+        if (session == null) read(tag) else write(tag, session)
+    }
+
+    private fun read(tag: Tag) {
         runOnUiThread { model.reading = true }
         val scanned = TagReader.read(tag)
         runOnUiThread {
@@ -78,5 +103,33 @@ class MainActivity : ComponentActivity() {
             model.tab = AppTab.SCAN
             window.decorView.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
         }
+    }
+
+    private fun write(tag: Tag, session: WriteSession) {
+        if (session === spentSession || !session.armed) return
+        val uid = tag.id.toHex()
+        if (uid in session.written) {
+            runOnUiThread { model.updateSession(session.id) { it.afterDuplicate() } }
+            return
+        }
+        runOnUiThread { model.writing = true }
+        val result = when (val operation = session.operation) {
+            is WriteOperation.Write -> TagWriter.write(tag, operation.message)
+            WriteOperation.Erase -> TagWriter.erase(tag)
+            WriteOperation.Lock -> TagWriter.lock(tag)
+        }
+        if (!session.after(uid, result).armed) spentSession = session
+        runOnUiThread {
+            model.writing = false
+            model.updateSession(session.id) { it.after(uid, result) }
+            signal(result == WriteResult.Success)
+        }
+    }
+
+    private fun signal(success: Boolean) {
+        window.decorView.performHapticFeedback(
+            if (success) HapticFeedbackConstants.LONG_PRESS else HapticFeedbackConstants.REJECT,
+        )
+        tones?.startTone(if (success) ToneGenerator.TONE_PROP_ACK else ToneGenerator.TONE_PROP_NACK)
     }
 }

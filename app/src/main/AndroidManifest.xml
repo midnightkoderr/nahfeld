@@ -11,6 +11,14 @@
     <!-- Installable without NFC; the app then says so. -->
     <uses-feature android:name="android.hardware.nfc" android:required="false" />
 
+    <!-- For the app list of the Write tab: apps with a launcher icon. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
+
     <application
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher_field_lines"
@@ -21,7 +29,8 @@
         <activity
             android:name=".MainActivity"
             android:exported="true"
-            android:launchMode="singleTop" />
+            android:launchMode="singleTop"
+            android:windowSoftInputMode="adjustResize" />
 
         <!-- Opened by the system for automation tags, even when the app is closed. -->
         <activity

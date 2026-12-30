@@ -23,10 +23,13 @@ import com.nahfeld.R
 import com.nahfeld.scan.ScanScreen
 import com.nahfeld.settings.AppSettings
 import com.nahfeld.settings.SettingsScreen
+import com.nahfeld.write.WriteScreen
+import com.nahfeld.write.WriteSheet
 
 /** The entries of the bottom bar, in order. */
 enum class AppTab(@StringRes val label: Int, @DrawableRes val icon: Int) {
     SCAN(R.string.tab_scan, R.drawable.ic_scan),
+    WRITE(R.string.tab_write, R.drawable.ic_write),
     SETTINGS(R.string.tab_settings, R.drawable.ic_settings),
 }
 
@@ -53,8 +56,10 @@ fun NahfeldApp(model: MainViewModel, settings: AppSettings, onPlatformSoundsChan
         savedTabs.SaveableStateProvider(model.tab) {
             when (model.tab) {
                 AppTab.SCAN -> ScanScreen(model.nfcStatus, model.reading, model.tag, modifier)
+                AppTab.WRITE -> WriteScreen(model, modifier)
                 AppTab.SETTINGS -> SettingsScreen(settings, onPlatformSoundsChange, modifier)
             }
         }
     }
+    model.session?.let { WriteSheet(model, it) }
 }

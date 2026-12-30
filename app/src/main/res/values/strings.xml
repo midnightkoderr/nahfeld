@@ -80,4 +80,60 @@
     <string name="poster_edit">Edit</string>
     <string name="wifi_open">Open</string>
     <string name="wifi_other">Other</string>
+
+    <string name="tab_write">Write</string>
+    <string name="add_record">Add a record</string>
+    <string name="write_empty">Add one or more records, then write them to a tag. Phones act on the first record.</string>
+    <string name="write_to_tag">Write to tag</string>
+    <string name="write_size">Message size: %1$d bytes</string>
+    <string name="write_incomplete">Complete or remove the records first.</string>
+    <string name="move_up">Move up</string>
+    <string name="remove">Remove</string>
+
+    <string name="link_hint">Start with a scheme such as https://</string>
+    <string name="text_input">Text</string>
+    <string name="language">Language tag</string>
+    <string name="utf16">UTF-16 encoding</string>
+    <string name="ssid_hint">1 to 32 bytes</string>
+    <string name="password_hint">8 to 63 characters</string>
+    <string name="show">Show</string>
+    <string name="hide">Hide</string>
+    <string name="choose_app">Choose app</string>
+    <string name="search">Search</string>
+    <string name="app_record_hint">Android opens this app, or its store page if it is missing.</string>
+    <string name="cancel">Cancel</string>
+    <string name="done">Done</string>
+    <string name="next">Continue</string>
+
+    <string name="tools">Tag tools</string>
+    <string name="erase">Erase or format</string>
+    <string name="erase_hint">Writes an empty message, or formats a blank tag. Old data can still show up in a memory dump.</string>
+    <string name="lock">Make read-only</string>
+    <string name="lock_hint">Locks the tag for good.</string>
+    <string name="lock_warning_title">Make a tag read-only?</string>
+    <string name="lock_warning">The tag can never be written or erased again. Check its content first.</string>
+    <string name="lock_confirm_title">This cannot be undone</string>
+    <string name="lock_confirm">The lock bits are part of the tag\'s hardware. Nothing can unlock them.</string>
+    <string name="lock_confirm_button">Lock the next tag</string>
+
+    <string name="sheet_write">Write tag</string>
+    <string name="continuous_write">Continuous write</string>
+    <string name="continuous_write_hint">Write one tag after another.</string>
+    <string name="hold_tag">Hold a tag near the phone.</string>
+    <string name="hold_next_tag">Hold the next tag near the phone.</string>
+    <string name="writing">Writing. Keep the tag still.</string>
+    <plurals name="tags_done">
+        <item quantity="one">%1$d tag done</item>
+        <item quantity="other">%1$d tags done</item>
+    </plurals>
+    <string name="result_written">Tag written.</string>
+    <string name="result_erased">Tag erased.</string>
+    <string name="result_locked">Tag is now read-only.</string>
+    <string name="result_duplicate">This tag is already done.</string>
+    <string name="result_too_large">Too large: %1$d bytes, but the tag holds %2$d.</string>
+    <string name="result_read_only">This tag is read-only.</string>
+    <string name="result_not_supported">This tag does not support that.</string>
+    <string name="result_not_supported_lock">This tag cannot be locked. It has to be formatted first.</string>
+    <string name="result_tag_lost">The tag moved away. It may be incomplete, so try again.</string>
+    <string name="result_failed">That did not work. The tag may be too small or protected.</string>
 </resources>
