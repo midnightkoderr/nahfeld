@@ -101,7 +101,7 @@ class MainActivity : ComponentActivity() {
             model.reading = false
             model.tag = scanned
             model.tab = AppTab.SCAN
-            window.decorView.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
+            vibrate(HapticFeedbackConstants.LONG_PRESS)
         }
     }
 
@@ -127,9 +127,13 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun signal(success: Boolean) {
-        window.decorView.performHapticFeedback(
-            if (success) HapticFeedbackConstants.LONG_PRESS else HapticFeedbackConstants.REJECT,
-        )
-        tones?.startTone(if (success) ToneGenerator.TONE_PROP_ACK else ToneGenerator.TONE_PROP_NACK)
+        vibrate(if (success) HapticFeedbackConstants.LONG_PRESS else HapticFeedbackConstants.REJECT)
+        if (settings.writeSounds) {
+            tones?.startTone(if (success) ToneGenerator.TONE_PROP_ACK else ToneGenerator.TONE_PROP_NACK)
+        }
+    }
+
+    private fun vibrate(feedback: Int) {
+        if (settings.vibration) window.decorView.performHapticFeedback(feedback)
     }
 }

@@ -65,7 +65,7 @@ fun NahfeldApp(model: MainViewModel, settings: AppSettings, onPlatformSoundsChan
                 AppTab.SCAN -> ScanScreen(model, vault, modifier)
                 AppTab.WRITE -> WriteScreen(model, modifier)
                 AppTab.VAULT -> VaultScreen(model, vault, modifier)
-                AppTab.SETTINGS -> SettingsScreen(settings, onPlatformSoundsChange, modifier)
+                AppTab.SETTINGS -> SettingsScreen(settings, vault, onPlatformSoundsChange, modifier)
             }
         }
     }

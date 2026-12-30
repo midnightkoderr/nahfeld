@@ -19,6 +19,21 @@
     <string name="copy">Copy</string>
     <string name="copied">Copied</string>
 
+    <string name="section_backup">Backup</string>
+    <string name="section_tags">Reading and writing</string>
+    <string name="section_appearance">Appearance</string>
+    <string name="section_about">About</string>
+    <string name="back">Back</string>
+    <string name="backup_and_restore">Backup and restore</string>
+    <string name="backup_summary_problem">The last backup failed. Tap to fix it.</string>
+    <string name="vibration">Vibration</string>
+    <string name="vibration_hint">Vibrate when a tag is read or written.</string>
+    <string name="write_sounds">Write sounds</string>
+    <string name="write_sounds_hint">Play a tone when writing a tag works or fails.</string>
+    <string name="nfc_settings">NFC settings</string>
+    <string name="nfc_settings_hint">Turn NFC on or off in Android\'s settings.</string>
+    <string name="version">Nahfeld %1$s</string>
+    <string name="about_hint">Free software under the GPLv3. Works offline: the app has no internet permission.</string>
     <string name="dynamic_color">Dynamic color</string>
     <string name="dynamic_color_hint">Use the colors of your wallpaper.</string>
     <string name="platform_sounds">System NFC sounds</string>
@@ -140,7 +155,6 @@
     <string name="tab_vault">Vault</string>
     <string name="vault_tags">Tags</string>
     <string name="vault_automations">Automations</string>
-    <string name="vault_backup">Backup</string>
     <string name="vault_search">Search name, folder or UID</string>
     <string name="vault_empty">No saved tags yet. Scan a tag, then save it from the Scan tab.</string>
     <string name="vault_no_match">No tag matches.</string>

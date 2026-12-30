@@ -17,6 +17,12 @@ class AppSettings(context: Context) {
 
     /** The system sound for each tag that Android discovers. */
     var platformSounds by BooleanSetting(preferences, "platform_sounds", false)
+
+    /** After a tag was read or written. */
+    var vibration by BooleanSetting(preferences, "vibration", true)
+
+    /** The tone that tells whether a tag was written. */
+    var writeSounds by BooleanSetting(preferences, "write_sounds", true)
 }
 
 private class BooleanSetting(

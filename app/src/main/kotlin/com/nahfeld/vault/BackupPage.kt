@@ -2,6 +2,7 @@ package com.nahfeld.vault
 
 import android.content.ActivityNotFoundException
 import android.text.format.DateUtils
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts.OpenDocumentTree
 import androidx.compose.foundation.clickable
@@ -22,6 +23,8 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -37,6 +40,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.KeyboardType
@@ -60,8 +64,10 @@ private sealed interface BackupDialog {
     class Message(val text: String) : BackupDialog
 }
 
+/** A page of the settings. */
 @Composable
-fun BackupPage(vault: Vault) {
+fun BackupPage(vault: Vault, onClose: () -> Unit, modifier: Modifier = Modifier) {
+    BackHandler(onBack = onClose)
     val state by vault.backups.state.collectAsStateWithLifecycle()
     var dialog by remember { mutableStateOf<BackupDialog?>(null) }
     var busy by remember { mutableStateOf(false) }
@@ -100,9 +106,13 @@ fun BackupPage(vault: Vault) {
     }
 
     Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+        modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            IconButton(onClose) { Icon(painterResource(R.drawable.ic_back), stringResource(R.string.back)) }
+            Text(stringResource(R.string.backup_and_restore), style = MaterialTheme.typography.headlineMedium)
+        }
         if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
         Card(Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.extraLarge) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {

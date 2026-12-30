@@ -43,7 +43,7 @@ import com.nahfeld.scan.TagInspector
 import com.nahfeld.ui.ConfirmDialog
 import com.nahfeld.write.WriteOperation
 
-/** Saved tags, automations and backups. An open automation or tag takes the whole tab. */
+/** Saved tags and automations. An open automation or tag takes the whole tab. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun VaultScreen(model: MainViewModel, vault: Vault, modifier: Modifier = Modifier) {
@@ -61,15 +61,14 @@ fun VaultScreen(model: MainViewModel, vault: Vault, modifier: Modifier = Modifie
                 style = MaterialTheme.typography.headlineMedium,
             )
             SecondaryTabRow(page) {
-                listOf(R.string.vault_tags, R.string.vault_automations, R.string.vault_backup)
+                listOf(R.string.vault_tags, R.string.vault_automations)
                     .forEachIndexed { index, title ->
                         Tab(page == index, { page = index }, text = { Text(stringResource(title)) })
                     }
             }
             when (page) {
                 0 -> TagList(vault, onOpen = { openTag = it })
-                1 -> AutomationList(model, vault)
-                else -> BackupPage(vault)
+                else -> AutomationList(model, vault)
             }
         }
     }
