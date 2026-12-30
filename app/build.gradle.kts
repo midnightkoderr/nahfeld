@@ -15,8 +15,8 @@ android {
         minSdk = 30 // Android 11
         targetSdk = 37
         // major * 10000 + minor * 100 + patch
-        versionCode = 100
-        versionName = "0.1.0"
+        versionCode = 200
+        versionName = "0.2.0"
     }
 
     // Set by CI.
