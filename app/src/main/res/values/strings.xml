@@ -287,4 +287,13 @@
     <string name="result_wrong_password">Wrong password.</string>
     <string name="result_already_protected">This tag already has a password. Remove it first.</string>
     <string name="result_not_protected">This tag has no password.</string>
+
+    <string name="dump_save_text">Save text</string>
+    <string name="dump_save_binary">Save .bin</string>
+    <string name="dump_compare">Compare</string>
+    <string name="dump_saved">Dump saved.</string>
+    <string name="dump_not_saved">The dump could not be saved.</string>
+    <string name="dump_nothing_to_compare">Save a tag of the same kind to the vault first.</string>
+    <string name="dump_same">The memory is identical.</string>
+    <string name="dump_different">Differences: %1$d. - is the saved tag, + is this one.</string>
 </resources>

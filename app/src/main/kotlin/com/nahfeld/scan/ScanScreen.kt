@@ -44,7 +44,6 @@ import com.nahfeld.ndef.NdefContent
 import com.nahfeld.ndef.NdefMessageCodec
 import com.nahfeld.nfc.HexDump
 import com.nahfeld.nfc.HexLine
-import com.nahfeld.nfc.MemoryDump
 import com.nahfeld.nfc.NfcStatus
 import com.nahfeld.nfc.ScannedTag
 import com.nahfeld.ui.SectionCard
@@ -185,7 +184,7 @@ fun TagInspector(tag: ScannedTag, modifier: Modifier = Modifier, top: @Composabl
                 else -> section { Notice(R.string.records_unsupported) }
             }
         } else {
-            memory(tag.memory, hexLines)
+            memory(tag, hexLines)
         }
     }
 }
@@ -197,7 +196,8 @@ private fun LazyListScope.section(content: @Composable () -> Unit) {
     }
 }
 
-private fun LazyListScope.memory(dump: MemoryDump?, lines: List<HexLine>) {
+private fun LazyListScope.memory(tag: ScannedTag, lines: List<HexLine>) {
+    val dump = tag.memory
     if (dump == null) {
         section { Notice(R.string.memory_unsupported) }
         return
@@ -227,6 +227,7 @@ private fun LazyListScope.memory(dump: MemoryDump?, lines: List<HexLine>) {
             }
         }
     }
+    section { DumpActions(tag, dump) }
     items(lines) { HexRow(it) }
 }
 
