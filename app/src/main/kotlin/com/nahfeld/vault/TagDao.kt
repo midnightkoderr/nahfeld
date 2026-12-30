@@ -20,7 +20,7 @@ interface TagDao {
     suspend fun all(): List<TagEntity>
 
     @Query("SELECT * FROM tags WHERE id = :id")
-    suspend fun get(id: Long): TagEntity?
+    fun observe(id: Long): Flow<TagEntity?>
 
     @Insert
     suspend fun insert(tag: TagEntity): Long

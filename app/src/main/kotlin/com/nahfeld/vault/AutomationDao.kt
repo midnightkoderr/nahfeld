@@ -15,11 +15,14 @@ interface AutomationDao {
     @Query("SELECT * FROM automations")
     suspend fun all(): List<AutomationEntity>
 
-    @Query("SELECT * FROM automations WHERE id = :id")
-    suspend fun get(id: Long): AutomationEntity?
+    @Query("SELECT * FROM automations WHERE `key` = :key")
+    suspend fun get(key: String): AutomationEntity?
 
     @Insert
     suspend fun insert(automation: AutomationEntity): Long
+
+    @Insert
+    suspend fun insertAll(automations: List<AutomationEntity>)
 
     @Update
     suspend fun update(automation: AutomationEntity)
