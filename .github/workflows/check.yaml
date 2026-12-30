@@ -1,12 +1,7 @@
 name: Check
 
-# Runs on every push to develop and every pull request into main, so that errors show up before the release build.
+# Runs on every push to a pull request into main, so that errors show up before the release build.
 on:
-  push:
-    branches: [develop]
-    paths-ignore:
-      - '**.md'
-      - '.github/**'
   pull_request:
     branches: [main]
     types: [opened, synchronize, reopened, ready_for_review]
