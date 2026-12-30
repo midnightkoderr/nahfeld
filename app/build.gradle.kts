@@ -56,6 +56,11 @@ android {
     }
 }
 
+// The schemas are committed, so that migrations can be written and tested against them.
+ksp {
+    arg("room.schemaLocation", "$projectDir/schemas")
+}
+
 dependencies {
     implementation(platform("androidx.compose:compose-bom:2026.12.00"))
     implementation("androidx.compose.material3:material3")
