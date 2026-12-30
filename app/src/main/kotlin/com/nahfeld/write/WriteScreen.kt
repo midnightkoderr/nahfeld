@@ -39,6 +39,10 @@ private enum class RecordKind(@StringRes val label: Int, val create: () -> Recor
     WIFI(R.string.record_wifi, { RecordDraft.Wifi() }),
     CONTACT(R.string.record_contact, { RecordDraft.Contact() }),
     APP(R.string.record_app, { RecordDraft.App() }),
+    PHONE(R.string.record_phone, { RecordDraft.Phone() }),
+    SMS(R.string.record_sms, { RecordDraft.Sms() }),
+    EMAIL(R.string.record_email, { RecordDraft.Email() }),
+    LOCATION(R.string.record_location, { RecordDraft.Location() }),
     AUTOMATION(R.string.record_automation, { RecordDraft.Automation() }),
 }
 

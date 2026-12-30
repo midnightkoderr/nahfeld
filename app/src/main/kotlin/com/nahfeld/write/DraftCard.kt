@@ -74,6 +74,10 @@ fun DraftCard(draft: RecordDraft, onChange: (RecordDraft) -> Unit, onMoveUp: (()
                 is RecordDraft.Wifi -> WifiFields(draft, onChange)
                 is RecordDraft.Contact -> ContactFields(draft, onChange)
                 is RecordDraft.App -> AppFields(draft, onChange)
+                is RecordDraft.Phone -> PhoneFields(draft, onChange)
+                is RecordDraft.Sms -> SmsFields(draft, onChange)
+                is RecordDraft.Email -> EmailFields(draft, onChange)
+                is RecordDraft.Location -> LocationFields(draft, onChange)
                 is RecordDraft.Automation -> AutomationFields(draft, onChange)
             }
         }
@@ -87,6 +91,10 @@ private val RecordDraft.title: Int
         is RecordDraft.Wifi -> R.string.record_wifi
         is RecordDraft.Contact -> R.string.record_contact
         is RecordDraft.App -> R.string.record_app
+        is RecordDraft.Phone -> R.string.record_phone
+        is RecordDraft.Sms -> R.string.record_sms
+        is RecordDraft.Email -> R.string.record_email
+        is RecordDraft.Location -> R.string.record_location
         is RecordDraft.Automation -> R.string.record_automation
     }
 
@@ -211,6 +219,55 @@ private fun ContactFields(draft: RecordDraft.Contact, onChange: (RecordDraft) ->
     Field(R.string.field_phone, draft.phone, { onChange(draft.copy(phone = it)) }, KeyboardType.Phone)
     Field(R.string.field_email, draft.email, { onChange(draft.copy(email = it)) }, KeyboardType.Email)
     Field(R.string.field_organization, draft.organization, { onChange(draft.copy(organization = it)) })
+}
+
+@Composable
+private fun PhoneFields(draft: RecordDraft.Phone, onChange: (RecordDraft) -> Unit) {
+    Field(
+        R.string.field_phone,
+        draft.number,
+        { onChange(RecordDraft.Phone(it)) },
+        keyboard = KeyboardType.Phone,
+        isError = draft.number.isNotEmpty() && draft.content == null,
+    )
+}
+
+@Composable
+private fun SmsFields(draft: RecordDraft.Sms, onChange: (RecordDraft) -> Unit) {
+    Field(
+        R.string.field_phone,
+        draft.number,
+        { onChange(draft.copy(number = it)) },
+        keyboard = KeyboardType.Phone,
+        isError = draft.number.isNotEmpty() && draft.content == null,
+    )
+    Field(R.string.field_message, draft.message, { onChange(draft.copy(message = it)) }, singleLine = false)
+}
+
+@Composable
+private fun EmailFields(draft: RecordDraft.Email, onChange: (RecordDraft) -> Unit) {
+    Field(
+        R.string.field_email,
+        draft.address,
+        { onChange(draft.copy(address = it)) },
+        keyboard = KeyboardType.Email,
+        isError = draft.address.isNotEmpty() && draft.content == null,
+    )
+    Field(R.string.field_subject, draft.subject, { onChange(draft.copy(subject = it)) })
+    Field(R.string.field_message, draft.message, { onChange(draft.copy(message = it)) }, singleLine = false)
+}
+
+@Composable
+private fun LocationFields(draft: RecordDraft.Location, onChange: (RecordDraft) -> Unit) {
+    // Plain text keyboard: number keyboards often have no minus sign.
+    Field(R.string.field_latitude, draft.latitude, { onChange(draft.copy(latitude = it)) })
+    Field(
+        R.string.field_longitude,
+        draft.longitude,
+        { onChange(draft.copy(longitude = it)) },
+        hint = R.string.location_hint,
+        isError = draft.latitude.isNotEmpty() && draft.longitude.isNotEmpty() && draft.content == null,
+    )
 }
 
 @Composable

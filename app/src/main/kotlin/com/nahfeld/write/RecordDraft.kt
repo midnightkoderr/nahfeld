@@ -60,6 +60,33 @@ sealed interface RecordDraft {
                 ?.let(NdefContent::App)
     }
 
+    data class Phone(val number: String = "") : RecordDraft {
+        override val content get() = dialable(number)?.let { NdefContent.Uri("tel:$it") }
+    }
+
+    data class Sms(val number: String = "", val message: String = "") : RecordDraft {
+        override val content
+            get() = dialable(number)?.let {
+                NdefContent.Uri("sms:$it" + query("body" to message))
+            }
+    }
+
+    data class Email(val address: String = "", val subject: String = "", val message: String = "") : RecordDraft {
+        override val content
+            get() = address.trim()
+                .takeIf { it.matches(Regex("[^@\\s?&#%]+@[^@\\s?&#%]+")) }
+                ?.let { NdefContent.Uri("mailto:$it" + query("subject" to subject, "body" to message)) }
+    }
+
+    data class Location(val latitude: String = "", val longitude: String = "") : RecordDraft {
+        override val content: NdefContent.Uri?
+            get() {
+                val lat = coordinate(latitude, 90) ?: return null
+                val lon = coordinate(longitude, 180) ?: return null
+                return NdefContent.Uri("geo:$lat,$lon")
+            }
+    }
+
     /** Starts the automation with this [key]. */
     data class Automation(val key: String = "") : RecordDraft {
         override val content get() = key.takeIf(AutomationTrigger::isKey)?.let(AutomationTrigger::content)
@@ -76,6 +103,28 @@ val URI_PREFIXES = listOf("https://", "tel:", "mailto:", "geo:", "upi://pay?")
 fun applyUriPrefix(uri: String, prefix: String): String {
     val old = (URI_PREFIXES + "http://").firstOrNull { uri.startsWith(it, ignoreCase = true) }
     return prefix + uri.substring(old?.length ?: 0)
+}
+
+/** [number] as it goes into a link, or null if it is not a phone number. */
+private fun dialable(number: String): String? = number
+    .filterNot { it.isWhitespace() || it in "-()./" }
+    .takeIf { it.matches(Regex("\\+?[0-9*#]+")) }
+    ?.replace("#", "%23")
+
+/** Accepts a comma as the decimal separator. */
+private fun coordinate(text: String, limit: Int): String? = text.trim().replace(',', '.')
+    .takeIf { it.matches(Regex("-?\\d{1,3}(\\.\\d+)?")) && it.toDouble() in -limit.toDouble()..limit.toDouble() }
+
+/** The query of a link, without the empty values. */
+private fun query(vararg values: Pair<String, String>): String = values
+    .filter { it.second.isNotEmpty() }
+    .joinToString("&") { (name, value) -> "$name=${percentEncode(value)}" }
+    .let { if (it.isEmpty()) "" else "?$it" }
+
+private fun percentEncode(text: String): String = text.toByteArray().joinToString("") {
+    val char = (it.toInt() and 0xFF).toChar()
+    if (char in 'A'..'Z' || char in 'a'..'z' || char in '0'..'9' || char in "-._~") char.toString()
+    else "%%%02X".format(char.code)
 }
 
 /** A link needs a scheme and something after it, or phones can't open it. */

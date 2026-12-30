@@ -54,6 +54,32 @@ class RecordDraftTest {
     }
 
     @Test
+    fun phoneAndSmsCleanTheNumber() {
+        assertEquals(NdefContent.Uri("tel:+491701234"), RecordDraft.Phone("+49 (170) 12-34").content)
+        assertEquals(NdefContent.Uri("tel:*100%23"), RecordDraft.Phone("*100#").content)
+        assertNull(RecordDraft.Phone("call me").content)
+        assertEquals(NdefContent.Uri("sms:123?body=a%20%26%20b"), RecordDraft.Sms("123", "a & b").content)
+    }
+
+    @Test
+    fun emailEncodesSubjectAndMessage() {
+        assertEquals(NdefContent.Uri("mailto:a@b.de"), RecordDraft.Email(" a@b.de ").content)
+        assertEquals(
+            NdefContent.Uri("mailto:a@b.de?subject=Hi%3F&body=%C3%A4"),
+            RecordDraft.Email("a@b.de", "Hi?", "\u00e4").content,
+        )
+        assertNull(RecordDraft.Email("a@b.de?cc=x@y.de").content)
+    }
+
+    @Test
+    fun locationChecksTheRange() {
+        assertEquals(NdefContent.Uri("geo:48.5,-2.25"), RecordDraft.Location("48,5", "-2.25").content)
+        assertNull(RecordDraft.Location("91", "0").content)
+        assertNull(RecordDraft.Location("0", "181").content)
+        assertNull(RecordDraft.Location("north", "0").content)
+    }
+
+    @Test
     fun automationNeedsKey() {
         assertNull(RecordDraft.Automation().content)
         assertNotNull(RecordDraft.Automation("0011223344556677").content)

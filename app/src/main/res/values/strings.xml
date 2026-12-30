@@ -253,4 +253,14 @@
     <string name="passphrase_wrong">Wrong passphrase, or the file is damaged.</string>
 
     <string name="share_label">Write to tag</string>
+
+    <string name="record_phone">Phone call</string>
+    <string name="record_sms">SMS</string>
+    <string name="record_email">Email</string>
+    <string name="record_location">Location</string>
+    <string name="field_message">Message</string>
+    <string name="field_subject">Subject</string>
+    <string name="field_latitude">Latitude</string>
+    <string name="field_longitude">Longitude</string>
+    <string name="location_hint">Decimal degrees, such as 48.8584 and 2.2945</string>
 </resources>
