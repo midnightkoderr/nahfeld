@@ -99,6 +99,8 @@ private fun ToolsCard(model: MainViewModel) {
     // 0 is closed, 1 the warning, 2 the last confirmation.
     var lockStep by rememberSaveable { mutableIntStateOf(0) }
     val enabled = model.nfcStatus != NfcStatus.ABSENT
+    // 0 is closed, 1 sets a password, 2 removes one.
+    var passwordStep by rememberSaveable { mutableIntStateOf(0) }
     SectionCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(stringResource(R.string.tools), style = MaterialTheme.typography.titleMedium)
@@ -110,11 +112,29 @@ private fun ToolsCard(model: MainViewModel) {
             ) {
                 Text(stringResource(R.string.erase))
             }
+            Text(stringResource(R.string.protect_hint))
+            FilledTonalButton({ passwordStep = 1 }, Modifier.fillMaxWidth(), enabled = enabled) {
+                Text(stringResource(R.string.protect))
+            }
+            FilledTonalButton({ passwordStep = 2 }, Modifier.fillMaxWidth(), enabled = enabled) {
+                Text(stringResource(R.string.unprotect))
+            }
             Text(stringResource(R.string.lock_hint))
             OutlinedButton({ lockStep = 1 }, Modifier.fillMaxWidth(), enabled = enabled) {
                 Text(stringResource(R.string.lock), color = MaterialTheme.colorScheme.error)
             }
         }
+    }
+    if (passwordStep != 0) {
+        val isNew = passwordStep == 1
+        PasswordDialog(
+            isNew,
+            onConfirm = {
+                passwordStep = 0
+                model.startSession(if (isNew) WriteOperation.Protect(it) else WriteOperation.Unprotect(it))
+            },
+            onDismiss = { passwordStep = 0 },
+        )
     }
     if (lockStep == 0) return
     val first = lockStep == 1

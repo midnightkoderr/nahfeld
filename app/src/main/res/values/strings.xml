@@ -156,7 +156,7 @@
     <string name="result_not_supported">This tag does not support that.</string>
     <string name="result_not_supported_lock">This tag cannot be locked. It has to be formatted first.</string>
     <string name="result_tag_lost">The tag moved away. It may be incomplete, so try again.</string>
-    <string name="result_failed">That did not work. The tag may be too small or protected.</string>
+    <string name="result_failed">That did not work. The tag may be too small, or protected by a password that has to be removed first.</string>
 
     <string name="tab_vault">Vault</string>
     <string name="vault_tags">Tags</string>
@@ -276,4 +276,15 @@
     <string name="replace_title">Replace records?</string>
     <string name="replace_text">The records now in the Write tab are removed.</string>
     <string name="replace">Replace</string>
+
+    <string name="protect">Set password</string>
+    <string name="unprotect">Remove password</string>
+    <string name="protect_hint">NTAG and Ultralight EV1 tags can require a password for writing. Anyone can still read them. To change a protected tag, remove the password, write, then set it again.</string>
+    <string name="protect_warning">Without the password, this tag can never be written again. It is not secret from someone who records the radio traffic, so do not reuse an important one. Other apps may not be able to remove it. At least 4 characters.</string>
+    <string name="password_repeat">Repeat password</string>
+    <string name="result_protected">Writing now needs the password.</string>
+    <string name="result_unprotected">Password removed.</string>
+    <string name="result_wrong_password">Wrong password.</string>
+    <string name="result_already_protected">This tag already has a password. Remove it first.</string>
+    <string name="result_not_protected">This tag has no password.</string>
 </resources>

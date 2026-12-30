@@ -6,6 +6,7 @@ import android.nfc.Tag
 import android.nfc.TagLostException
 import android.nfc.tech.Ndef
 import android.nfc.tech.NdefFormatable
+import android.nfc.tech.NfcA
 import android.nfc.tech.TagTechnology
 import com.nahfeld.ndef.NdefMessageCodec
 import java.io.IOException
@@ -26,6 +27,13 @@ sealed interface WriteResult {
 
     /** The tag refused the command, or holds something else than what was written. */
     data object Failed : WriteResult
+
+    data object WrongPassword : WriteResult
+
+    /** Protecting a protected tag would need the old password. */
+    data object AlreadyProtected : WriteResult
+
+    data object NotProtected : WriteResult
 }
 
 /** Changes a discovered tag. Blocks on tag I/O, so never call it on the main thread. */
@@ -66,6 +74,29 @@ object TagWriter {
                 makeReadOnly() -> WriteResult.Success
                 else -> WriteResult.Failed
             }
+        }
+    }
+
+    /** See [PasswordProtection]. */
+    fun protect(tag: Tag, secret: PasswordProtection.Secret): WriteResult =
+        type2(tag) { PasswordProtection.protect(it, secret) }
+
+    fun unprotect(tag: Tag, secret: PasswordProtection.Secret): WriteResult =
+        type2(tag) { PasswordProtection.remove(it, secret) }
+
+    private fun type2(tag: Tag, block: (Type2Link) -> WriteResult): WriteResult {
+        val nfcA = NfcA.get(tag)?.takeIf { it.sak.toInt() == 0 } ?: return WriteResult.NotSupported
+        return nfcA.transaction {
+            block(
+                object : Type2Link {
+                    override fun transceive(command: ByteArray): ByteArray = this@transaction.transceive(command)
+
+                    override fun reconnect() {
+                        close()
+                        connect()
+                    }
+                },
+            )
         }
     }
 

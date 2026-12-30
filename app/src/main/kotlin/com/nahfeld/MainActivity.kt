@@ -134,6 +134,8 @@ class MainActivity : ComponentActivity() {
             is WriteOperation.Write -> TagWriter.write(tag, operation.message)
             WriteOperation.Erase -> TagWriter.erase(tag)
             WriteOperation.Lock -> TagWriter.lock(tag)
+            is WriteOperation.Protect -> TagWriter.protect(tag, operation.secret)
+            is WriteOperation.Unprotect -> TagWriter.unprotect(tag, operation.secret)
         }
         if (!session.after(uid, result).armed) spentSession = session
         runOnUiThread {
