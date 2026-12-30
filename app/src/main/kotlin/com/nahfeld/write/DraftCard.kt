@@ -12,6 +12,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -30,6 +31,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -37,8 +39,10 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nahfeld.R
 import com.nahfeld.ndef.WifiSecurity
+import com.nahfeld.vault.Vault
 import com.nahfeld.ui.SectionCard
 
 /** The fields of one record. [onMoveUp] is null for the first one. */
@@ -69,6 +73,7 @@ fun DraftCard(draft: RecordDraft, onChange: (RecordDraft) -> Unit, onMoveUp: (()
                 is RecordDraft.Wifi -> WifiFields(draft, onChange)
                 is RecordDraft.Contact -> ContactFields(draft, onChange)
                 is RecordDraft.App -> AppFields(draft, onChange)
+                is RecordDraft.Automation -> AutomationFields(draft, onChange)
             }
         }
     }
@@ -81,6 +86,7 @@ private val RecordDraft.title: Int
         is RecordDraft.Wifi -> R.string.record_wifi
         is RecordDraft.Contact -> R.string.record_contact
         is RecordDraft.App -> R.string.record_app
+        is RecordDraft.Automation -> R.string.record_automation
     }
 
 /** [hint] is shown below the field, as an error if [isError]. */
@@ -221,4 +227,22 @@ private fun AppFields(draft: RecordDraft.App, onChange: (RecordDraft) -> Unit) {
             onDismiss = { picking = false },
         )
     }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun AutomationFields(draft: RecordDraft.Automation, onChange: (RecordDraft) -> Unit) {
+    val context = LocalContext.current
+    val automations by remember { Vault.get(context).automations }.collectAsStateWithLifecycle(emptyList())
+    if (automations.isEmpty()) Text(stringResource(R.string.automation_none))
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        automations.forEach { automation ->
+            FilterChip(
+                draft.key == automation.key,
+                { onChange(RecordDraft.Automation(automation.key)) },
+                label = { Text(automation.name) },
+            )
+        }
+    }
+    Text(stringResource(R.string.automation_first), color = MaterialTheme.colorScheme.onSurfaceVariant)
 }

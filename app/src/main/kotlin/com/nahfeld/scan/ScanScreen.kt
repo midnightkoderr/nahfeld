@@ -27,6 +27,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -37,6 +38,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.nahfeld.MainViewModel
 import com.nahfeld.R
 import com.nahfeld.ndef.NdefContent
 import com.nahfeld.ndef.NdefMessageCodec
@@ -47,17 +49,30 @@ import com.nahfeld.nfc.NfcStatus
 import com.nahfeld.nfc.ScannedTag
 import com.nahfeld.ui.SectionCard
 import com.nahfeld.ui.copyText
+import com.nahfeld.vault.TagNameDialog
+import com.nahfeld.vault.Vault
+import com.nahfeld.vault.toEntity
 
-/** [reading] is true while a tag is being read. The previous [tag] stays visible until then. */
+/** The previous tag stays visible while the next one is being read. */
 @Composable
-fun ScanScreen(status: NfcStatus, reading: Boolean, tag: ScannedTag?, modifier: Modifier = Modifier) {
+fun ScanScreen(model: MainViewModel, vault: Vault, modifier: Modifier = Modifier) {
+    val status = model.nfcStatus
+    val reading = model.reading
+    val tag = model.tag
     Column(modifier.fillMaxSize()) {
         if (reading) LinearProgressIndicator(Modifier.fillMaxWidth())
         if (tag == null) {
             WaitingForTag(status, reading)
         } else {
             // A new tag starts at the top of the list.
-            key(tag) { TagResult(status, reading, tag) }
+            key(tag) {
+                TagInspector(tag) {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        ReaderStatus(status, reading)
+                        SaveButton(model, vault, tag)
+                    }
+                }
+            }
         }
     }
 }
@@ -100,9 +115,44 @@ private fun NfcSettingsButton() {
     }
 }
 
+@Composable
+private fun ReaderStatus(status: NfcStatus, reading: Boolean) {
+    if (status == NfcStatus.READY) {
+        Text(
+            stringResource(if (reading) R.string.nfc_reading else R.string.nfc_ready_for_next),
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    } else {
+        StatusText(status, reading)
+        NfcSettingsButton()
+    }
+}
+
+@Composable
+private fun SaveButton(model: MainViewModel, vault: Vault, tag: ScannedTag) {
+    var naming by rememberSaveable { mutableStateOf(false) }
+    val saved = model.savedTag === tag
+    FilledTonalButton({ naming = true }, Modifier.fillMaxWidth(), enabled = !saved) {
+        Text(stringResource(if (saved) R.string.saved_to_vault else R.string.save_to_vault))
+    }
+    if (naming) {
+        TagNameDialog(
+            tag.chip.label,
+            "",
+            onSave = { nickname, folder ->
+                naming = false
+                vault.save(tag.toEntity(nickname, folder, System.currentTimeMillis()))
+                model.savedTag = tag
+            },
+            onDismiss = { naming = false },
+        )
+    }
+}
+
+/** Everything known about a scanned or saved [tag], below [top]. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun TagResult(status: NfcStatus, reading: Boolean, tag: ScannedTag) {
+fun TagInspector(tag: ScannedTag, modifier: Modifier = Modifier, top: @Composable () -> Unit) {
     var page by rememberSaveable { mutableIntStateOf(0) }
     val message = tag.ndef?.message
     // Null for a damaged message.
@@ -115,20 +165,8 @@ private fun TagResult(status: NfcStatus, reading: Boolean, tag: ScannedTag) {
     }
     val hexLines = remember(tag) { tag.memory?.let(HexDump::lines).orEmpty() }
 
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(16.dp)) {
-        section {
-            if (status == NfcStatus.READY) {
-                Text(
-                    stringResource(if (reading) R.string.nfc_reading else R.string.nfc_ready_for_next),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            } else {
-                Column {
-                    StatusText(status, reading)
-                    NfcSettingsButton()
-                }
-            }
-        }
+    LazyColumn(modifier.fillMaxSize(), contentPadding = PaddingValues(16.dp)) {
+        section { top() }
         section { TagHeaderCard(tag) }
         if (tag.classicUnsupported) section { Notice(R.string.classic_unsupported) }
         section { TagDetailsCard(tag) }

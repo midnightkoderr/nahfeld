@@ -1,5 +1,6 @@
 package com.nahfeld.write
 
+import com.nahfeld.automation.AutomationTrigger
 import com.nahfeld.ndef.NdefContent
 import com.nahfeld.ndef.NdefMessageCodec
 import com.nahfeld.ndef.WifiSecurity
@@ -57,6 +58,11 @@ sealed interface RecordDraft {
             get() = packageName.trim()
                 .takeIf { it.matches(Regex("[A-Za-z]\\w*(\\.[A-Za-z]\\w*)+")) }
                 ?.let(NdefContent::App)
+    }
+
+    /** Starts the automation with this [key]. */
+    data class Automation(val key: String = "") : RecordDraft {
+        override val content get() = key.takeIf(AutomationTrigger::isKey)?.let(AutomationTrigger::content)
     }
 }
 

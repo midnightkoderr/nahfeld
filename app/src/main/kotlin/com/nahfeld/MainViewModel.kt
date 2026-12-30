@@ -5,6 +5,7 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
+import com.nahfeld.automation.AutomationDraft
 import com.nahfeld.nfc.NfcStatus
 import com.nahfeld.nfc.ScannedTag
 import com.nahfeld.ui.AppTab
@@ -19,6 +20,12 @@ class MainViewModel : ViewModel() {
     var nfcStatus by mutableStateOf(NfcStatus.ABSENT)
     var reading by mutableStateOf(false)
     var tag by mutableStateOf<ScannedTag?>(null)
+
+    /** The last scan that was saved to the vault. */
+    var savedTag by mutableStateOf<ScannedTag?>(null)
+
+    /** Not null while the automation editor is open. */
+    var automation by mutableStateOf<AutomationDraft?>(null)
 
     val drafts = mutableStateListOf<DraftEntry>()
     private var lastDraftId = 0

@@ -39,6 +39,7 @@ private enum class RecordKind(@StringRes val label: Int, val create: () -> Recor
     WIFI(R.string.record_wifi, { RecordDraft.Wifi() }),
     CONTACT(R.string.record_contact, { RecordDraft.Contact() }),
     APP(R.string.record_app, { RecordDraft.App() }),
+    AUTOMATION(R.string.record_automation, { RecordDraft.Automation() }),
 }
 
 @OptIn(ExperimentalLayoutApi::class)

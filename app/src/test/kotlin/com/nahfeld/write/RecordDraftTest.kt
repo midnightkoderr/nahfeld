@@ -54,6 +54,12 @@ class RecordDraftTest {
     }
 
     @Test
+    fun automationNeedsKey() {
+        assertNull(RecordDraft.Automation().content)
+        assertNotNull(RecordDraft.Automation("0011223344556677").content)
+    }
+
+    @Test
     fun messageHoldsAllRecordsInOrder() {
         val message = messageOf(listOf(RecordDraft.Link("https://example.com"), RecordDraft.App("com.example")))!!
         assertEquals(listOf("U", "android.com:pkg"), NdefMessageCodec.decode(message).map { it.typeName })
