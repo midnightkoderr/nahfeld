@@ -1,3 +1,10 @@
 <resources>
     <string name="app_name" translatable="false">Nahfeld</string>
+
+    <string name="app_icon">App icon</string>
+    <string name="app_icon_hint">The home screen may take a few seconds to update. Some launchers remove the old shortcut, so you may need to add it again.</string>
+    <string name="icon_folded_n">Folded N</string>
+    <string name="icon_field_lines">Field lines</string>
+    <string name="icon_antenna">Antenna</string>
+    <string name="icon_two_fields">Two fields</string>
 </resources>

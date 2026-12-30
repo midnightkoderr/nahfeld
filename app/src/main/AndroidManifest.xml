@@ -8,6 +8,7 @@
 
     <application
         android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher_folded_n"
         android:label="@string/app_name"
         android:supportsRtl="true"
         android:theme="@style/Theme.Nahfeld">
@@ -15,11 +16,55 @@
         <activity
             android:name=".MainActivity"
             android:exported="true"
-            android:launchMode="singleTop">
+            android:launchMode="singleTop" />
+
+        <!-- One launcher entry per app icon. AppIcon enables exactly one of them. -->
+        <activity-alias
+            android:name=".IconFoldedN"
+            android:enabled="true"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_folded_n"
+            android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-        </activity>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".IconFieldLines"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_field_lines"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".IconAntenna"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_antenna"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".IconTwoFields"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_two_fields"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
     </application>
 </manifest>
