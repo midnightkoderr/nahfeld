@@ -14,7 +14,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -32,6 +31,7 @@ import androidx.compose.ui.unit.dp
 import com.nahfeld.MainViewModel
 import com.nahfeld.R
 import com.nahfeld.nfc.NfcStatus
+import com.nahfeld.ui.SectionCard
 
 private enum class RecordKind(@StringRes val label: Int, val create: () -> RecordDraft) {
     LINK(R.string.record_uri, { RecordDraft.Link() }),
@@ -94,7 +94,7 @@ private fun ToolsCard(model: MainViewModel) {
     // 0 is closed, 1 the warning, 2 the last confirmation.
     var lockStep by rememberSaveable { mutableIntStateOf(0) }
     val enabled = model.nfcStatus != NfcStatus.ABSENT
-    Card(Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.extraLarge) {
+    SectionCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(stringResource(R.string.tools), style = MaterialTheme.typography.titleMedium)
             Text(stringResource(R.string.erase_hint))

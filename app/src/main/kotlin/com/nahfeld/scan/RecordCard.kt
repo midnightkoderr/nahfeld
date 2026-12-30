@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -16,10 +15,11 @@ import com.nahfeld.ndef.NdefContent
 import com.nahfeld.ndef.WifiSecurity
 import com.nahfeld.nfc.toHex
 import com.nahfeld.ui.CopyableField
+import com.nahfeld.ui.SectionCard
 
 @Composable
 fun RecordCard(content: NdefContent, modifier: Modifier = Modifier) {
-    Card(modifier.fillMaxWidth(), shape = MaterialTheme.shapes.extraLarge) {
+    SectionCard(modifier.fillMaxWidth()) {
         Text(
             stringResource(content.title),
             Modifier.padding(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 4.dp),

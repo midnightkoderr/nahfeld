@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AssistChip
-import androidx.compose.material3.Card
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
@@ -40,11 +39,12 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import com.nahfeld.R
 import com.nahfeld.ndef.WifiSecurity
+import com.nahfeld.ui.SectionCard
 
 /** The fields of one record. [onMoveUp] is null for the first one. */
 @Composable
 fun DraftCard(draft: RecordDraft, onChange: (RecordDraft) -> Unit, onMoveUp: (() -> Unit)?, onRemove: () -> Unit) {
-    Card(Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.extraLarge) {
+    SectionCard(Modifier.fillMaxWidth()) {
         Column(
             Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),

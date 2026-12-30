@@ -16,7 +16,6 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Card
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -46,6 +45,7 @@ import com.nahfeld.nfc.HexLine
 import com.nahfeld.nfc.MemoryDump
 import com.nahfeld.nfc.NfcStatus
 import com.nahfeld.nfc.ScannedTag
+import com.nahfeld.ui.SectionCard
 import com.nahfeld.ui.copyText
 
 /** [reading] is true while a tag is being read. The previous [tag] stays visible until then. */
@@ -204,7 +204,7 @@ private fun HexRow(line: HexLine) {
 
 @Composable
 private fun Notice(text: Int) {
-    Card(Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.extraLarge) {
+    SectionCard(Modifier.fillMaxWidth()) {
         Text(stringResource(text), Modifier.padding(16.dp))
     }
 }

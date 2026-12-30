@@ -5,6 +5,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 
@@ -36,21 +37,24 @@ private val IconColors = darkColorScheme(
     outlineVariant = Color(0xFF43474E),
 )
 
-/** Always dark, on pure black. */
+/** Always dark, on pure black. Without dynamic colour the cards are black too, with an outline. */
 @Composable
 fun NahfeldTheme(dynamicColor: Boolean, content: @Composable () -> Unit) {
-    val colors = if (dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+    val dynamic = dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+    val colors = if (dynamic && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
         dynamicDarkColorScheme(LocalContext.current)
     } else {
         IconColors
     }
-    MaterialTheme(
-        colors.copy(
-            background = Color.Black,
-            surface = Color.Black,
-            surfaceDim = Color.Black,
-            surfaceContainerLowest = Color.Black,
-        ),
-        content = content,
-    )
+    CompositionLocalProvider(LocalOutlinedCards provides !dynamic) {
+        MaterialTheme(
+            colors.copy(
+                background = Color.Black,
+                surface = Color.Black,
+                surfaceDim = Color.Black,
+                surfaceContainerLowest = Color.Black,
+            ),
+            content = content,
+        )
+    }
 }

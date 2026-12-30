@@ -20,6 +20,7 @@ import com.nahfeld.nfc.toBigEndianDecimal
 import com.nahfeld.nfc.toHex
 import com.nahfeld.nfc.toLittleEndianDecimal
 import com.nahfeld.ui.CopyableField
+import com.nahfeld.ui.SectionCard
 
 /** Chip, UID, write status and memory use. */
 @Composable
@@ -67,7 +68,7 @@ fun TagHeaderCard(tag: ScannedTag) {
 
 @Composable
 fun TagDetailsCard(tag: ScannedTag) {
-    Card(Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.extraLarge) {
+    SectionCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(vertical = 8.dp)) {
             CopyableField(stringResource(R.string.uid_hex), tag.displayUid.toHex(":"), monospace = true)
             CopyableField(stringResource(R.string.uid_big_endian), tag.displayUid.toBigEndianDecimal(), monospace = true)
