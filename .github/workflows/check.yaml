@@ -6,11 +6,13 @@ on:
     branches: [develop]
     paths-ignore:
       - '**.md'
+      - '.github/**'
   pull_request:
     branches: [main]
     types: [opened, synchronize, reopened, ready_for_review]
     paths-ignore:
       - '**.md'
+      - '.github/**'
   # By hand on main: fills the caches that pull requests start from
   workflow_dispatch:
 
