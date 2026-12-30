@@ -6,7 +6,7 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 
 // Once a version is released, every schema change needs a new version and a migration.
-@Database(entities = [TagEntity::class, AutomationEntity::class], version = 1, exportSchema = false)
+@Database(entities = [TagEntity::class, AutomationEntity::class], version = 1, exportSchema = true)
 abstract class VaultDatabase : RoomDatabase() {
     abstract fun tags(): TagDao
     abstract fun automations(): AutomationDao

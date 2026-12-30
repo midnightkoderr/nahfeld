@@ -2,6 +2,7 @@ package com.nahfeld.automation
 
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.provider.AlarmClock
 import android.provider.Settings
 
@@ -44,6 +45,8 @@ fun Action.intents(context: Context, title: String): List<Intent>? {
                 },
             ),
         )
+        is Action.OpenLink -> listOf(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+        Action.ToggleTorch, is Action.SetVolume -> emptyList()
     }
     if (null in intents) return null
     return intents.filterNotNull().onEach { it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) }

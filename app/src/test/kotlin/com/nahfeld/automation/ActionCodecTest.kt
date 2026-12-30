@@ -17,6 +17,9 @@ class ActionCodecTest {
             Action.ShowImage(image),
             Action.StartTimer(90),
             Action.SetAlarm(0, 5),
+            Action.OpenLink("https://example.com"),
+            Action.ToggleTorch,
+            Action.SetVolume(0),
         ) + SettingsPage.entries.map(Action::OpenSettings)
         assertEquals(actions, ActionCodec.decode(ActionCodec.encode(actions)))
     }
@@ -31,6 +34,9 @@ class ActionCodecTest {
             """[{"type":"app"}]""",
             """[{"type":"timer","seconds":0}]""",
             """[{"type":"settings","page":"x"}]""",
+            """[{"type":"link","url":"file:///sdcard/a"}]""",
+            """[{"type":"link","url":"https://"}]""",
+            """[{"type":"volume","percent":101}]""",
             """[{"type":"image","file":"../../databases/vault.db"}]""",
         )
         bad.forEach { json ->

@@ -28,6 +28,7 @@ import com.nahfeld.ui.NahfeldApp
 import com.nahfeld.ui.NahfeldTheme
 import com.nahfeld.write.WriteOperation
 import com.nahfeld.write.WriteSession
+import com.nahfeld.write.draftOfShared
 
 class MainActivity : ComponentActivity() {
     private val model: MainViewModel by viewModels()
@@ -51,6 +52,8 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         // The app is dark even if the system is not, so the bar icons must be light.
         enableEdgeToEdge(SystemBarStyle.dark(Color.TRANSPARENT), SystemBarStyle.dark(Color.TRANSPARENT))
+        // Not again for a restored activity, whose intent has been handled.
+        if (savedInstanceState == null) receiveShare(intent)
         setContent {
             NahfeldTheme(settings.dynamicColor) {
                 NahfeldApp(model, settings) {
@@ -59,6 +62,20 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        receiveShare(intent)
+    }
+
+    private fun receiveShare(intent: Intent) {
+        val draft = intent.getStringExtra(EXTRA_SHARED_TEXT)?.let(::draftOfShared) ?: return
+        intent.removeExtra(EXTRA_SHARED_TEXT)
+        // A waiting write would take the next tag before the user has seen the new record.
+        model.endSession()
+        model.addDraft(draft)
+        model.tab = AppTab.WRITE
     }
 
     override fun onResume() {
@@ -117,6 +134,8 @@ class MainActivity : ComponentActivity() {
             is WriteOperation.Write -> TagWriter.write(tag, operation.message)
             WriteOperation.Erase -> TagWriter.erase(tag)
             WriteOperation.Lock -> TagWriter.lock(tag)
+            is WriteOperation.Protect -> TagWriter.protect(tag, operation.secret)
+            is WriteOperation.Unprotect -> TagWriter.unprotect(tag, operation.secret)
         }
         if (!session.after(uid, result).armed) spentSession = session
         runOnUiThread {
@@ -131,6 +150,10 @@ class MainActivity : ComponentActivity() {
         if (settings.writeSounds) {
             tones?.startTone(if (success) ToneGenerator.TONE_PROP_ACK else ToneGenerator.TONE_PROP_NACK)
         }
+    }
+
+    companion object {
+        const val EXTRA_SHARED_TEXT = "com.nahfeld.SHARED_TEXT"
     }
 
     private fun vibrate(feedback: Int) {

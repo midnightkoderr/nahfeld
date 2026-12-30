@@ -1,5 +1,6 @@
 package com.nahfeld.write
 
+import com.nahfeld.nfc.PasswordProtection
 import com.nahfeld.nfc.WriteResult
 
 /** What to do with the next tag. */
@@ -8,6 +9,11 @@ sealed interface WriteOperation {
     class Write(val message: ByteArray) : WriteOperation
 
     data object Erase : WriteOperation
+
+    /** Makes writing need a password. */
+    class Protect(val secret: PasswordProtection.Secret) : WriteOperation
+
+    class Unprotect(val secret: PasswordProtection.Secret) : WriteOperation
 
     /** Irreversible, so never for more than one tag. */
     data object Lock : WriteOperation

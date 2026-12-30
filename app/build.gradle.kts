@@ -2,6 +2,7 @@ plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.plugin.compose")
     id("com.google.devtools.ksp")
+    id("androidx.room")
 }
 
 android {
@@ -15,8 +16,8 @@ android {
         minSdk = 30 // Android 11
         targetSdk = 37
         // major * 10000 + minor * 100 + patch
-        versionCode = 100
-        versionName = "0.1.0"
+        versionCode = 200
+        versionName = "0.2.0"
     }
 
     // Set by CI.
@@ -54,6 +55,11 @@ android {
         includeInApk = false
         includeInBundle = false
     }
+}
+
+// The schemas are committed, so that migrations can be written and tested against them.
+room {
+    schemaDirectory("$projectDir/schemas")
 }
 
 dependencies {

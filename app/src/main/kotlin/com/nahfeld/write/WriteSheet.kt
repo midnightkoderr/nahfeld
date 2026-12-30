@@ -69,6 +69,8 @@ fun WriteSheet(model: MainViewModel, session: WriteSession) {
                         is WriteOperation.Write -> R.string.sheet_write
                         WriteOperation.Erase -> R.string.erase
                         WriteOperation.Lock -> R.string.lock
+                        is WriteOperation.Protect -> R.string.protect
+                        is WriteOperation.Unprotect -> R.string.unprotect
                     },
                 ),
                 style = MaterialTheme.typography.headlineSmall,
@@ -142,6 +144,8 @@ private fun Result(session: WriteSession) {
                     is WriteOperation.Write -> R.string.result_written
                     WriteOperation.Erase -> R.string.result_erased
                     WriteOperation.Lock -> R.string.result_locked
+                    is WriteOperation.Protect -> R.string.result_protected
+                    is WriteOperation.Unprotect -> R.string.result_unprotected
                 },
             )
             is WriteResult.TooLarge -> stringResource(R.string.result_too_large, result.size, result.capacity)
@@ -152,6 +156,9 @@ private fun Result(session: WriteSession) {
             )
             WriteResult.TagLost -> stringResource(R.string.result_tag_lost)
             WriteResult.Failed -> stringResource(R.string.result_failed)
+            WriteResult.WrongPassword -> stringResource(R.string.result_wrong_password)
+            WriteResult.AlreadyProtected -> stringResource(R.string.result_already_protected)
+            WriteResult.NotProtected -> stringResource(R.string.result_not_protected)
         }
     }
     Text(

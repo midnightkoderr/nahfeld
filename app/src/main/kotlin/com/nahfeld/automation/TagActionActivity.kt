@@ -40,7 +40,12 @@ class TagActionActivity : ComponentActivity() {
         }
         var first = true
         var failed = false
-        for (action in ActionCodec.decode(automation.actions)) {
+        // Direct actions first: they only work while this activity is still in front.
+        val (direct, opening) = ActionCodec.decode(automation.actions).partition { it.direct }
+        for (action in direct) {
+            if (!action.perform(this)) failed = true
+        }
+        for (action in opening) {
             val intents = action.intents(this, automation.name)
             if (intents == null) {
                 failed = true

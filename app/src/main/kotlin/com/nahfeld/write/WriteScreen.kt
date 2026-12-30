@@ -39,6 +39,10 @@ private enum class RecordKind(@StringRes val label: Int, val create: () -> Recor
     WIFI(R.string.record_wifi, { RecordDraft.Wifi() }),
     CONTACT(R.string.record_contact, { RecordDraft.Contact() }),
     APP(R.string.record_app, { RecordDraft.App() }),
+    PHONE(R.string.record_phone, { RecordDraft.Phone() }),
+    SMS(R.string.record_sms, { RecordDraft.Sms() }),
+    EMAIL(R.string.record_email, { RecordDraft.Email() }),
+    LOCATION(R.string.record_location, { RecordDraft.Location() }),
     AUTOMATION(R.string.record_automation, { RecordDraft.Automation() }),
 }
 
@@ -72,7 +76,7 @@ fun WriteScreen(model: MainViewModel, modifier: Modifier = Modifier) {
             }
         }
 
-        val message = messageOf(model.drafts.map { it.draft })
+        val message = messageOf(model.drafts)
         if (message != null) {
             Text(stringResource(R.string.write_size, message.size))
         } else if (model.drafts.isNotEmpty()) {
@@ -95,6 +99,8 @@ private fun ToolsCard(model: MainViewModel) {
     // 0 is closed, 1 the warning, 2 the last confirmation.
     var lockStep by rememberSaveable { mutableIntStateOf(0) }
     val enabled = model.nfcStatus != NfcStatus.ABSENT
+    // 0 is closed, 1 sets a password, 2 removes one.
+    var passwordStep by rememberSaveable { mutableIntStateOf(0) }
     SectionCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(stringResource(R.string.tools), style = MaterialTheme.typography.titleMedium)
@@ -106,11 +112,29 @@ private fun ToolsCard(model: MainViewModel) {
             ) {
                 Text(stringResource(R.string.erase))
             }
+            Text(stringResource(R.string.protect_hint))
+            FilledTonalButton({ passwordStep = 1 }, Modifier.fillMaxWidth(), enabled = enabled) {
+                Text(stringResource(R.string.protect))
+            }
+            FilledTonalButton({ passwordStep = 2 }, Modifier.fillMaxWidth(), enabled = enabled) {
+                Text(stringResource(R.string.unprotect))
+            }
             Text(stringResource(R.string.lock_hint))
             OutlinedButton({ lockStep = 1 }, Modifier.fillMaxWidth(), enabled = enabled) {
                 Text(stringResource(R.string.lock), color = MaterialTheme.colorScheme.error)
             }
         }
+    }
+    if (passwordStep != 0) {
+        val isNew = passwordStep == 1
+        PasswordDialog(
+            isNew,
+            onConfirm = {
+                passwordStep = 0
+                model.startSession(if (isNew) WriteOperation.Protect(it) else WriteOperation.Unprotect(it))
+            },
+            onDismiss = { passwordStep = 0 },
+        )
     }
     if (lockStep == 0) return
     val first = lockStep == 1

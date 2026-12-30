@@ -156,7 +156,7 @@
     <string name="result_not_supported">This tag does not support that.</string>
     <string name="result_not_supported_lock">This tag cannot be locked. It has to be formatted first.</string>
     <string name="result_tag_lost">The tag moved away. It may be incomplete, so try again.</string>
-    <string name="result_failed">That did not work. The tag may be too small or protected.</string>
+    <string name="result_failed">That did not work. The tag may be too small, or protected by a password that has to be removed first.</string>
 
     <string name="tab_vault">Vault</string>
     <string name="vault_tags">Tags</string>
@@ -194,7 +194,7 @@
     </plurals>
     <string name="action_add">Add an action</string>
     <string name="actions_full">An automation can have up to %1$d actions.</string>
-    <string name="actions_hint">Actions run from top to bottom. The last one that opens something stays in front.</string>
+    <string name="actions_hint">Torch and volume run first. The others then run from top to bottom, and the last one that opens something stays in front.</string>
     <string name="action_app">Open app</string>
     <string name="action_pair">Open two apps</string>
     <string name="action_image">Show image</string>
@@ -251,4 +251,49 @@
     <string name="passphrase_hint">At least 8 characters. Without it, nobody can restore the backup on another phone, not even you.</string>
     <string name="passphrase_needed">This backup is encrypted.</string>
     <string name="passphrase_wrong">Wrong passphrase, or the file is damaged.</string>
+
+    <string name="share_label">Write to tag</string>
+
+    <string name="record_phone">Phone call</string>
+    <string name="record_sms">SMS</string>
+    <string name="record_email">Email</string>
+    <string name="record_location">Location</string>
+    <string name="field_message">Message</string>
+    <string name="field_subject">Subject</string>
+    <string name="field_latitude">Latitude</string>
+    <string name="field_longitude">Longitude</string>
+    <string name="location_hint">Decimal degrees, such as 48.8584 and 2.2945</string>
+
+    <string name="action_link">Open link</string>
+    <string name="action_torch">Toggle torch</string>
+    <string name="action_volume">Set media volume</string>
+    <string name="torch_hint">Turns the torch on, or off again.</string>
+    <string name="volume_percent">Volume in percent (0 to 100)</string>
+
+    <string name="record_kept">Other record</string>
+    <string name="record_kept_hint">Written exactly as it was on the tag.</string>
+    <string name="edit_records">Edit before writing</string>
+    <string name="replace_title">Replace records?</string>
+    <string name="replace_text">The records now in the Write tab are removed.</string>
+    <string name="replace">Replace</string>
+
+    <string name="protect">Set password</string>
+    <string name="unprotect">Remove password</string>
+    <string name="protect_hint">NTAG and Ultralight EV1 tags can require a password for writing. Anyone can still read them. To change a protected tag, remove the password, write, then set it again.</string>
+    <string name="protect_warning">Without the password, this tag can never be written again. It is not secret from someone who records the radio traffic, so do not reuse an important one. Other apps may not be able to remove it. At least 4 characters.</string>
+    <string name="password_repeat">Repeat password</string>
+    <string name="result_protected">Writing now needs the password.</string>
+    <string name="result_unprotected">Password removed.</string>
+    <string name="result_wrong_password">Wrong password.</string>
+    <string name="result_already_protected">This tag already has a password. Remove it first.</string>
+    <string name="result_not_protected">This tag has no password.</string>
+
+    <string name="dump_save_text">Save text</string>
+    <string name="dump_save_binary">Save .bin</string>
+    <string name="dump_compare">Compare</string>
+    <string name="dump_saved">Dump saved.</string>
+    <string name="dump_not_saved">The dump could not be saved.</string>
+    <string name="dump_nothing_to_compare">Save a tag of the same kind to the vault first.</string>
+    <string name="dump_same">The memory is identical.</string>
+    <string name="dump_different">Differences: %1$d. - is the saved tag, + is this one.</string>
 </resources>

@@ -38,6 +38,8 @@ import com.nahfeld.MainViewModel
 import com.nahfeld.R
 import com.nahfeld.automation.AutomationEditor
 import com.nahfeld.automation.AutomationList
+import com.nahfeld.ndef.NdefMessageCodec
+import com.nahfeld.ndef.RawRecord
 import com.nahfeld.nfc.NfcStatus
 import com.nahfeld.scan.TagInspector
 import com.nahfeld.ui.ConfirmDialog
@@ -130,6 +132,12 @@ private fun SavedTag(model: MainViewModel, vault: Vault, id: Long, onClose: () -
     var editing by rememberSaveable { mutableStateOf(false) }
     var deleting by rememberSaveable { mutableStateOf(false) }
     val message = tag.ndefMessage?.takeIf { it.isNotEmpty() }
+    // Empty for a damaged message, which can still be cloned as it is.
+    val records = remember(tag) {
+        runCatching { message?.let(NdefMessageCodec::decode) }.getOrNull().orEmpty()
+            .filter { it.tnf != RawRecord.TNF_EMPTY }
+    }
+    var replacing by rememberSaveable { mutableStateOf(false) }
 
     TagInspector(remember(tag) { tag.toScannedTag() }, modifier) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -146,6 +154,14 @@ private fun SavedTag(model: MainViewModel, vault: Vault, id: Long, onClose: () -
                 stringResource(if (message == null) R.string.clone_nothing else R.string.clone_hint),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+            if (records.isNotEmpty()) {
+                FilledTonalButton(
+                    { if (model.drafts.isEmpty()) model.editRecords(records) else replacing = true },
+                    Modifier.fillMaxWidth(),
+                ) {
+                    Text(stringResource(R.string.edit_records))
+                }
+            }
             FilledTonalButton({ editing = true }, Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.edit_name))
             }
@@ -155,6 +171,15 @@ private fun SavedTag(model: MainViewModel, vault: Vault, id: Long, onClose: () -
         }
     }
 
+    if (replacing) {
+        ConfirmDialog(
+            stringResource(R.string.replace_title),
+            stringResource(R.string.replace_text),
+            stringResource(R.string.replace),
+            onConfirm = { model.editRecords(records) },
+            onDismiss = { replacing = false },
+        )
+    }
     if (editing) {
         TagNameDialog(
             tag.nickname,
