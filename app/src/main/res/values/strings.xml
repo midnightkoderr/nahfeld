@@ -251,4 +251,6 @@
     <string name="passphrase_hint">At least 8 characters. Without it, nobody can restore the backup on another phone, not even you.</string>
     <string name="passphrase_needed">This backup is encrypted.</string>
     <string name="passphrase_wrong">Wrong passphrase, or the file is damaged.</string>
+
+    <string name="share_label">Write to tag</string>
 </resources>
