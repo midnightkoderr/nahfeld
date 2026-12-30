@@ -9,14 +9,14 @@ import com.nahfeld.R
 
 /** The launcher icons. Each one is an activity-alias in the manifest, and only one is enabled. */
 enum class AppIcon(val alias: String, @DrawableRes val foreground: Int, @StringRes val label: Int) {
-    FOLDED_N("com.nahfeld.IconFoldedN", R.drawable.ic_launcher_folded_n, R.string.icon_folded_n),
     FIELD_LINES("com.nahfeld.IconFieldLines", R.drawable.ic_launcher_field_lines, R.string.icon_field_lines),
+    FOLDED_N("com.nahfeld.IconFoldedN", R.drawable.ic_launcher_folded_n, R.string.icon_folded_n),
     ANTENNA("com.nahfeld.IconAntenna", R.drawable.ic_launcher_antenna, R.string.icon_antenna),
     TWO_FIELDS("com.nahfeld.IconTwoFields", R.drawable.ic_launcher_two_fields, R.string.icon_two_fields);
 
     companion object {
         /** Enabled in the manifest, so it is active until the user picks another icon. */
-        val DEFAULT = FOLDED_N
+        val DEFAULT = FIELD_LINES
 
         fun current(context: Context): AppIcon = entries.firstOrNull {
             context.packageManager.getComponentEnabledSetting(it.component(context)) ==
