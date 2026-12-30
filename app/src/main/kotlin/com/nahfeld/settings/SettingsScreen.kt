@@ -1,6 +1,7 @@
 package com.nahfeld.settings
 
 import android.content.ActivityNotFoundException
+import android.content.Context
 import android.content.Intent
 import android.provider.Settings
 import android.widget.Toast
@@ -31,6 +32,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nahfeld.R
 import com.nahfeld.ui.dynamicColorSupported
@@ -81,11 +83,7 @@ fun SettingsScreen(
             onPlatformSoundsChange,
         )
         LinkRow(stringResource(R.string.nfc_settings), stringResource(R.string.nfc_settings_hint)) {
-            try {
-                context.startActivity(Intent(Settings.ACTION_NFC_SETTINGS))
-            } catch (_: ActivityNotFoundException) {
-                Toast.makeText(context, R.string.nfc_absent, Toast.LENGTH_SHORT).show()
-            }
+            context.open(Intent(Settings.ACTION_NFC_SETTINGS), R.string.nfc_absent)
         }
 
         Section(R.string.section_appearance)
@@ -101,6 +99,24 @@ fun SettingsScreen(
         Section(R.string.section_about)
         val version = remember { context.packageManager.getPackageInfo(context.packageName, 0).versionName.orEmpty() }
         TextRow(stringResource(R.string.version, version), stringResource(R.string.about_hint))
+        TextRow(stringResource(R.string.privacy), stringResource(R.string.privacy_hint))
+        LinkRow(stringResource(R.string.source_code), SOURCE_URL.removePrefix("https://")) {
+            context.open(Intent(Intent.ACTION_VIEW, SOURCE_URL.toUri()), R.string.no_browser)
+        }
+        LinkRow(stringResource(R.string.license), stringResource(R.string.license_hint)) {
+            context.open(Intent(Intent.ACTION_VIEW, "$SOURCE_URL/blob/main/LICENSE".toUri()), R.string.no_browser)
+        }
+    }
+}
+
+private const val SOURCE_URL = "https://github.com/midnightkoderr/nahfeld"
+
+/** Shows [missing] if no app can open [intent]. */
+private fun Context.open(intent: Intent, missing: Int) {
+    try {
+        startActivity(intent)
+    } catch (_: ActivityNotFoundException) {
+        Toast.makeText(this, missing, Toast.LENGTH_SHORT).show()
     }
 }
 

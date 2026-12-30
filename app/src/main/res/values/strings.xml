@@ -33,7 +33,13 @@
     <string name="nfc_settings">NFC settings</string>
     <string name="nfc_settings_hint">Turn NFC on or off in Android\'s settings.</string>
     <string name="version">Nahfeld %1$s</string>
-    <string name="about_hint">Free software under the GPLv3. Works offline: the app has no internet permission.</string>
+    <string name="about_hint">Offline NFC reader, writer, cloner and automator.</string>
+    <string name="privacy">Privacy</string>
+    <string name="privacy_hint">No internet permission, no ads, no tracking. Data only leaves the app through the backup folder you choose and the tags you write.</string>
+    <string name="source_code">Source code</string>
+    <string name="license">License</string>
+    <string name="license_hint">GNU General Public License, version 3</string>
+    <string name="no_browser">This phone has no browser.</string>
     <string name="dynamic_color">Dynamic color</string>
     <string name="dynamic_color_hint">Use the colors of your wallpaper.</string>
     <string name="platform_sounds">System NFC sounds</string>
