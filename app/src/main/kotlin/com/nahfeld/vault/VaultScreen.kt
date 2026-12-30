@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
@@ -30,6 +29,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -41,6 +41,7 @@ import com.nahfeld.automation.AutomationList
 import com.nahfeld.nfc.NfcStatus
 import com.nahfeld.scan.TagInspector
 import com.nahfeld.ui.ConfirmDialog
+import com.nahfeld.ui.SectionCard
 import com.nahfeld.write.WriteOperation
 
 /** Saved tags and automations. An open automation or tag takes the whole tab. */
@@ -100,7 +101,9 @@ private fun TagList(vault: Vault, onOpen: (Long) -> Unit) {
             }
         }
         items(tags.orEmpty(), key = { it.id }) { tag ->
-            Card(Modifier.fillMaxWidth().clickable { onOpen(tag.id) }, shape = MaterialTheme.shapes.extraLarge) {
+            SectionCard(
+                Modifier.fillMaxWidth().clip(MaterialTheme.shapes.extraLarge).clickable { onOpen(tag.id) },
+            ) {
                 Column(Modifier.padding(16.dp)) {
                     Text(tag.nickname, style = MaterialTheme.typography.titleMedium)
                     Text(remember(tag) { tag.toScannedTag().chip.label })

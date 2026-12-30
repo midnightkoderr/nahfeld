@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -31,6 +30,7 @@ import com.nahfeld.MainViewModel
 import com.nahfeld.R
 import com.nahfeld.nfc.NfcStatus
 import com.nahfeld.ui.ConfirmDialog
+import com.nahfeld.ui.SectionCard
 import com.nahfeld.vault.AutomationEntity
 import com.nahfeld.vault.Vault
 import com.nahfeld.write.WriteOperation
@@ -85,7 +85,7 @@ private fun AutomationCard(
 ) {
     val context = LocalContext.current
     val count = remember(automation) { AutomationDraft.of(automation).entries.size }
-    Card(Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.extraLarge) {
+    SectionCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(automation.name, style = MaterialTheme.typography.titleMedium)
             Text(

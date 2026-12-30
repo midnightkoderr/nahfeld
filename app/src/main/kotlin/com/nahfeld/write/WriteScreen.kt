@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilledTonalButton
@@ -31,6 +30,7 @@ import androidx.compose.ui.unit.dp
 import com.nahfeld.MainViewModel
 import com.nahfeld.R
 import com.nahfeld.nfc.NfcStatus
+import com.nahfeld.ui.AppDialog
 import com.nahfeld.ui.SectionCard
 
 private enum class RecordKind(@StringRes val label: Int, val create: () -> RecordDraft) {
@@ -114,7 +114,7 @@ private fun ToolsCard(model: MainViewModel) {
     }
     if (lockStep == 0) return
     val first = lockStep == 1
-    AlertDialog(
+    AppDialog(
         onDismissRequest = { lockStep = 0 },
         title = { Text(stringResource(if (first) R.string.lock_warning_title else R.string.lock_confirm_title)) },
         text = { Text(stringResource(if (first) R.string.lock_warning else R.string.lock_confirm)) },

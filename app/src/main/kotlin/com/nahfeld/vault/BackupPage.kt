@@ -19,9 +19,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -48,6 +46,8 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nahfeld.R
+import com.nahfeld.ui.AppDialog
+import com.nahfeld.ui.SectionCard
 import kotlinx.coroutines.launch
 
 private sealed interface BackupDialog {
@@ -114,7 +114,7 @@ fun BackupPage(vault: Vault, onClose: () -> Unit, modifier: Modifier = Modifier)
             Text(stringResource(R.string.backup_and_restore), style = MaterialTheme.typography.headlineMedium)
         }
         if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
-        Card(Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.extraLarge) {
+        SectionCard(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(stringResource(R.string.backup_folder), style = MaterialTheme.typography.titleMedium)
                 Text(
@@ -190,7 +190,7 @@ fun BackupPage(vault: Vault, onClose: () -> Unit, modifier: Modifier = Modifier)
                 }
             }
         }
-        Card(Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.extraLarge) {
+        SectionCard(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(stringResource(R.string.passphrase), style = MaterialTheme.typography.titleMedium)
                 if (state.encrypted) {
@@ -228,7 +228,7 @@ fun BackupPage(vault: Vault, onClose: () -> Unit, modifier: Modifier = Modifier)
             onDismiss = { dialog = null },
         )
         is BackupDialog.Choose -> ChooseDialog(open.files, { restore(it, null) }, { dialog = null })
-        is BackupDialog.Found -> AlertDialog(
+        is BackupDialog.Found -> AppDialog(
             onDismissRequest = { dialog = null },
             title = { Text(stringResource(R.string.restore_found_title)) },
             text = { Text(stringResource(R.string.restore_found, open.file.name)) },
@@ -242,7 +242,7 @@ fun BackupPage(vault: Vault, onClose: () -> Unit, modifier: Modifier = Modifier)
             { restore(open.file, it) },
             { dialog = null },
         )
-        is BackupDialog.Message -> AlertDialog(
+        is BackupDialog.Message -> AppDialog(
             onDismissRequest = { dialog = null },
             text = { Text(open.text) },
             confirmButton = { TextButton({ dialog = null }) { Text(stringResource(R.string.done)) } },
@@ -256,7 +256,7 @@ private fun Problem(text: Int) = Text(stringResource(text), color = MaterialThem
 @Composable
 private fun ChooseDialog(files: List<BackupFile>, onChoose: (BackupFile) -> Unit, onDismiss: () -> Unit) {
     val context = LocalContext.current
-    AlertDialog(
+    AppDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.restore)) },
         text = {
@@ -291,7 +291,7 @@ private fun NewPassphraseDialog(onSet: (String) -> Unit, onDismiss: () -> Unit) 
     // Not saveable: a passphrase does not belong in the saved state.
     var passphrase by remember { mutableStateOf("") }
     var repeated by remember { mutableStateOf("") }
-    AlertDialog(
+    AppDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.passphrase_set)) },
         text = {
@@ -320,7 +320,7 @@ private fun NewPassphraseDialog(onSet: (String) -> Unit, onDismiss: () -> Unit) 
 @Composable
 private fun PassphraseDialog(retry: Boolean, onEnter: (String) -> Unit, onDismiss: () -> Unit) {
     var passphrase by remember { mutableStateOf("") }
-    AlertDialog(
+    AppDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.passphrase)) },
         text = {

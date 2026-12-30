@@ -12,7 +12,6 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -31,6 +30,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -42,8 +42,9 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nahfeld.R
 import com.nahfeld.ndef.WifiSecurity
-import com.nahfeld.vault.Vault
+import com.nahfeld.ui.ChoiceChip
 import com.nahfeld.ui.SectionCard
+import com.nahfeld.vault.Vault
 
 /** The fields of one record. [onMoveUp] is null for the first one. */
 @Composable
@@ -174,6 +175,12 @@ private fun WifiFields(draft: RecordDraft.Wifi, onChange: (RecordDraft) -> Unit)
                 selected = draft.security == security,
                 onClick = { onChange(draft.copy(security = security)) },
                 shape = SegmentedButtonDefaults.itemShape(index, choices.size),
+                colors = SegmentedButtonDefaults.colors(
+                    activeContainerColor = Color.Black,
+                    activeContentColor = MaterialTheme.colorScheme.primary,
+                    activeBorderColor = MaterialTheme.colorScheme.outlineVariant,
+                    inactiveBorderColor = MaterialTheme.colorScheme.outlineVariant,
+                ),
             ) {
                 Text(if (security == WifiSecurity.OPEN) stringResource(R.string.wifi_open) else "WPA2/WPA3")
             }
@@ -237,11 +244,9 @@ private fun AutomationFields(draft: RecordDraft.Automation, onChange: (RecordDra
     if (automations.isEmpty()) Text(stringResource(R.string.automation_none))
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         automations.forEach { automation ->
-            FilterChip(
-                draft.key == automation.key,
-                { onChange(RecordDraft.Automation(automation.key)) },
-                label = { Text(automation.name) },
-            )
+            ChoiceChip(automation.name, draft.key == automation.key) {
+                onChange(RecordDraft.Automation(automation.key))
+            }
         }
     }
     Text(stringResource(R.string.automation_first), color = MaterialTheme.colorScheme.onSurfaceVariant)

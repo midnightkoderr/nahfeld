@@ -5,7 +5,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 
@@ -29,32 +28,32 @@ private val IconColors = darkColorScheme(
     onSurface = Color(0xFFE2E2E6),
     surfaceVariant = Color(0xFF2B2D33),
     onSurfaceVariant = Color(0xFFC3C6CF),
-    surfaceContainerLow = Color(0xFF101114),
-    surfaceContainer = Color(0xFF15171A),
-    surfaceContainerHigh = Color(0xFF1D1F23),
-    surfaceContainerHighest = Color(0xFF282A2E),
     outline = Color(0xFF8D9199),
-    outlineVariant = Color(0xFF43474E),
 )
 
-/** Always dark, on pure black. Without dynamic colour the cards are black too, with an outline. */
+/** For all outlines, so that they stay neutral with dynamic colour too. */
+private val OutlineGrey = Color(0xFF47474A)
+
+/** Always dark, with every surface in pure black. Outlines tell surfaces apart; only buttons are filled. */
 @Composable
 fun NahfeldTheme(dynamicColor: Boolean, content: @Composable () -> Unit) {
-    val dynamic = dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
-    val colors = if (dynamic && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+    val colors = if (dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
         dynamicDarkColorScheme(LocalContext.current)
     } else {
         IconColors
     }
-    CompositionLocalProvider(LocalOutlinedCards provides !dynamic) {
-        MaterialTheme(
-            colors.copy(
-                background = Color.Black,
-                surface = Color.Black,
-                surfaceDim = Color.Black,
-                surfaceContainerLowest = Color.Black,
-            ),
-            content = content,
-        )
-    }
+    MaterialTheme(
+        colors.copy(
+            background = Color.Black,
+            surface = Color.Black,
+            surfaceDim = Color.Black,
+            surfaceContainerLowest = Color.Black,
+            surfaceContainerLow = Color.Black,
+            surfaceContainer = Color.Black,
+            surfaceContainerHigh = Color.Black,
+            surfaceContainerHighest = Color.Black,
+            outlineVariant = OutlineGrey,
+        ),
+        content = content,
+    )
 }

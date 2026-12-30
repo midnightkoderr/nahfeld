@@ -4,8 +4,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -25,16 +23,13 @@ import com.nahfeld.ui.SectionCard
 /** Chip, UID, write status and memory use. */
 @Composable
 fun TagHeaderCard(tag: ScannedTag) {
-    Card(
-        Modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.extraLarge,
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.primaryContainer,
-            contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-        ),
-    ) {
+    SectionCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(tag.chip.label, style = MaterialTheme.typography.headlineSmall)
+            Text(
+                tag.chip.label,
+                style = MaterialTheme.typography.headlineSmall,
+                color = MaterialTheme.colorScheme.primary,
+            )
             Text(
                 tag.displayUid.toHex(":"),
                 style = MaterialTheme.typography.titleMedium,
@@ -54,8 +49,8 @@ fun TagHeaderCard(tag: ScannedTag) {
                 LinearProgressIndicator(
                     progress = { (tag.usedBytes.toFloat() / capacity).coerceIn(0f, 1f) },
                     Modifier.fillMaxWidth(),
-                    color = MaterialTheme.colorScheme.onPrimaryContainer,
-                    trackColor = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.25f),
+                    color = MaterialTheme.colorScheme.primary,
+                    trackColor = MaterialTheme.colorScheme.outlineVariant,
                 )
                 Text(
                     stringResource(R.string.memory_used, tag.usedBytes, capacity),

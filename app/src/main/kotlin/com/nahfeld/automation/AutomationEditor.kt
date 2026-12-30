@@ -23,9 +23,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
 import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -52,7 +50,9 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.nahfeld.MainViewModel
 import com.nahfeld.R
+import com.nahfeld.ui.ChoiceChip
 import com.nahfeld.ui.ConfirmDialog
+import com.nahfeld.ui.SectionCard
 import com.nahfeld.vault.Vault
 import com.nahfeld.write.AppPickerDialog
 import kotlinx.coroutines.Dispatchers
@@ -171,7 +171,7 @@ private fun ActionCard(
     onMoveUp: (() -> Unit)?,
     onRemove: () -> Unit,
 ) {
-    Card(Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.extraLarge) {
+    SectionCard(Modifier.fillMaxWidth()) {
         Column(
             Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -308,7 +308,7 @@ private fun NumberField(label: Int, value: Int, max: Int, modifier: Modifier, on
 private fun PageChips(selected: SettingsPage, onSelect: (SettingsPage) -> Unit) {
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         SettingsPage.entries.forEach { page ->
-            FilterChip(page == selected, { onSelect(page) }, label = { Text(stringResource(page.title)) })
+            ChoiceChip(stringResource(page.title), page == selected) { onSelect(page) }
         }
     }
 }

@@ -3,23 +3,28 @@ package com.nahfeld.ui
 import androidx.activity.compose.BackHandler
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import com.nahfeld.MainViewModel
 import com.nahfeld.R
 import com.nahfeld.scan.ScanScreen
@@ -48,11 +53,29 @@ fun NahfeldApp(model: MainViewModel, settings: AppSettings, onPlatformSoundsChan
         bottomBar = {
             NavigationBar(containerColor = MaterialTheme.colorScheme.surface) {
                 AppTab.entries.forEach { tab ->
+                    val selected = tab == model.tab
                     NavigationBarItem(
-                        selected = tab == model.tab,
+                        selected = selected,
                         onClick = { model.tab = tab },
-                        icon = { Icon(painterResource(tab.icon), contentDescription = null) },
+                        icon = {
+                            Icon(
+                                painterResource(tab.icon),
+                                contentDescription = null,
+                                Modifier
+                                    .border(
+                                        1.dp,
+                                        if (selected) MaterialTheme.colorScheme.outline else Color.Transparent,
+                                        CircleShape,
+                                    )
+                                    .padding(horizontal = 16.dp, vertical = 4.dp),
+                            )
+                        },
                         label = { Text(stringResource(tab.label)) },
+                        colors = NavigationBarItemDefaults.colors(
+                            selectedIconColor = MaterialTheme.colorScheme.primary,
+                            selectedTextColor = MaterialTheme.colorScheme.primary,
+                            indicatorColor = Color.Transparent,
+                        ),
                     )
                 }
             }
